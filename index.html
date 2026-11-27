@@ -1,0 +1,2542 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ROB RUN — Clan Wipe-Plan (6–8 Spieler · Build 4055)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-canvas: #141210;
+      --bg-panel: #1d1a17;
+      --bg-elevated: #26221e;
+      --bg-hover: #302b26;
+      --border: #352f29;
+      --border-strong: #4b4239;
+
+      --text: #f3ede2;
+      --text-sec: #bab0a1;
+      --text-muted: #847b6e;
+
+      --gold: #e6b134;
+      --gold-bg: rgba(230, 177, 52, 0.14);
+      --gold-bd: rgba(230, 177, 52, 0.45);
+
+      --green: #2ed46a;
+      --green-bg: rgba(46, 212, 106, 0.13);
+      --green-bd: rgba(46, 212, 106, 0.42);
+
+      --purple: #a86cf0;
+      --purple-bg: rgba(168, 108, 240, 0.14);
+      --purple-bd: rgba(168, 108, 240, 0.45);
+
+      --red: #ea5449;
+      --red-bg: rgba(234, 84, 73, 0.13);
+      --red-bd: rgba(234, 84, 73, 0.45);
+
+      --blue: #589dff;
+      --blue-bg: rgba(88, 157, 255, 0.14);
+      --blue-bd: rgba(88, 157, 255, 0.45);
+
+      --font-display: "Barlow Condensed", sans-serif;
+      --font-body: "Plus Jakarta Sans", sans-serif;
+      --font-mono: "JetBrains Mono", monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; overflow-x: clip; }
+
+    body {
+      margin: 0;
+      overflow-x: clip;
+      background:
+        radial-gradient(circle at 10% 0%, rgba(230, 177, 52, 0.08), transparent 36%),
+        radial-gradient(circle at 90% 10%, rgba(168, 108, 240, 0.07), transparent 38%),
+        var(--bg-canvas);
+      color: var(--text);
+      font-family: var(--font-body);
+      font-size: 14px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .hidden { display: none !important; }
+
+    /* Sticky Top Command Bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 120;
+      background: rgba(24, 21, 18, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 9px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px 16px;
+    }
+
+    .brand { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+    .brand-mark {
+      width: 34px; height: 34px; border-radius: 6px;
+      background: linear-gradient(135deg, #e6b134, #a37412);
+      color: #141210; font-family: var(--font-display);
+      font-size: 21px; font-weight: 800; display: grid; place-items: center;
+      flex-shrink: 0;
+    }
+    .brand-txt h1 {
+      margin: 0; font-family: var(--font-display); font-size: 19px; font-weight: 800;
+      letter-spacing: 0.05em; text-transform: uppercase; line-height: 1;
+    }
+    .brand-txt span {
+      display: block; font-size: 10px; font-weight: 700; letter-spacing: 0.11em;
+      color: var(--gold); text-transform: uppercase; margin-top: 2px;
+    }
+
+    .nav-links { display: flex; align-items: center; gap: 2px; }
+    .nav-links a {
+      color: var(--text-sec); text-decoration: none;
+      font-family: var(--font-display); font-size: 14.5px; font-weight: 700;
+      letter-spacing: 0.04em; text-transform: uppercase;
+      padding: 5px 8px; border-radius: 4px; transition: background 120ms, color 120ms;
+      white-space: nowrap;
+    }
+    .nav-links a:hover { background: var(--bg-elevated); color: var(--gold); }
+
+    .topbar-right { display: flex; align-items: center; gap: 7px; flex-shrink: 0; }
+    .prog-pill {
+      display: flex; align-items: center; gap: 7px;
+      background: var(--bg-canvas); border: 1px solid var(--border);
+      border-radius: 6px; padding: 4px 9px;
+      font-family: var(--font-mono); font-size: 12px; white-space: nowrap;
+    }
+    .prog-bar-mini {
+      width: 66px; height: 6px; background: var(--bg-elevated);
+      border-radius: 4px; overflow: hidden;
+    }
+    .prog-bar-fill {
+      height: 100%; width: 0%;
+      background: linear-gradient(90deg, var(--gold), var(--green));
+      transition: width 220ms ease;
+    }
+
+    .btn {
+      background: var(--bg-elevated); border: 1px solid var(--border-strong);
+      color: var(--text); font-family: var(--font-body);
+      font-size: 12px; font-weight: 700; padding: 6px 10px;
+      border-radius: 5px; cursor: pointer; transition: 120ms; white-space: nowrap;
+    }
+    .btn:hover { background: var(--bg-hover); border-color: var(--gold); color: var(--gold); }
+    .btn-primary {
+      background: var(--gold-bg); border-color: var(--gold-bd); color: var(--gold);
+    }
+    .btn-primary:hover { background: rgba(230, 177, 52, 0.24); border-color: var(--gold); color: #ffe399; }
+    .btn-green {
+      background: var(--green-bg); border-color: var(--green-bd); color: var(--green);
+    }
+    .btn-green:hover { background: rgba(46, 212, 106, 0.22); border-color: var(--green); }
+    .btn-ghost { background: transparent; border-color: var(--border); color: var(--text-sec); }
+
+    .menu-toggle {
+      display: none;
+      width: 34px; height: 34px; padding: 0;
+      align-items: center; justify-content: center;
+      font-size: 17px; line-height: 1;
+    }
+
+    /* Mobile Collapsible Drawer */
+    .mobile-drawer {
+      display: none;
+      position: sticky;
+      top: 53px;
+      z-index: 115;
+      background: #1b1815;
+      border-bottom: 1px solid var(--border-strong);
+      padding: 12px 16px;
+      flex-direction: column;
+      gap: 10px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5);
+    }
+    .mobile-drawer.open { display: flex; }
+    .mobile-drawer-links {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px;
+    }
+    .mobile-drawer-links a {
+      background: var(--bg-canvas); border: 1px solid var(--border);
+      border-radius: 5px; padding: 8px 10px; text-decoration: none;
+      color: var(--text); font-family: var(--font-display);
+      font-size: 15px; font-weight: 700; letter-spacing: 0.03em; text-transform: uppercase;
+    }
+    .mobile-drawer-actions {
+      display: flex; flex-wrap: wrap; gap: 6px;
+      padding-top: 8px; border-top: 1px solid var(--border);
+    }
+
+    /* Shared Link Import Confirmation Banner */
+    .import-banner {
+      background: rgba(88, 157, 255, 0.14);
+      border-bottom: 1px solid var(--blue-bd);
+      padding: 10px 22px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 13px;
+    }
+    .import-banner strong { color: var(--text); }
+    .import-actions { display: flex; gap: 8px; }
+
+    /* Container */
+    .container {
+      max-width: 1340px;
+      margin: 0 auto;
+      padding: 22px 22px 64px;
+      display: flex;
+      flex-direction: column;
+      gap: 34px;
+    }
+
+    /* Hero */
+    .hero {
+      background:
+        linear-gradient(135deg, rgba(230, 177, 52, 0.09), rgba(29, 26, 23, 0.97) 52%),
+        var(--bg-panel);
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      padding: 24px 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .hero-top {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 14px 20px;
+    }
+    .hero-eyebrow {
+      font-family: var(--font-mono); font-size: 11px; font-weight: 700;
+      letter-spacing: 0.12em; color: var(--gold); text-transform: uppercase;
+    }
+    .hero h2 {
+      margin: 4px 0 8px; font-family: var(--font-display);
+      font-size: 38px; font-weight: 800; line-height: 1.03;
+      letter-spacing: 0.02em; text-transform: uppercase;
+    }
+    .hero-lead { max-width: 820px; color: var(--text-sec); font-size: 14px; margin: 0; }
+
+    /* Live Wipe Status & Jump Bar */
+    .wipe-bar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 12px 16px; padding: 12px 14px;
+      background: var(--bg-canvas); border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+    .wipe-status-left { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; }
+    .wipe-live-pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 5px 10px; border-radius: 6px;
+      background: var(--gold-bg); border: 1px solid var(--gold-bd);
+      font-family: var(--font-mono); font-size: 12px; font-weight: 700; color: var(--gold);
+    }
+    .wipe-start-field {
+      display: inline-flex; align-items: center; gap: 7px;
+      font-size: 11.5px; color: var(--text-sec);
+    }
+    .wipe-start-field input {
+      background: var(--bg-panel); border: 1px solid var(--border-strong);
+      border-radius: 5px; color: var(--text); font-family: var(--font-mono);
+      font-size: 11.5px; padding: 4px 7px;
+    }
+    .wipe-bar-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+    .kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+    .kpi {
+      background: var(--bg-canvas); border: 1px solid var(--border);
+      border-radius: 8px; padding: 11px 14px;
+    }
+    .kpi-lbl { font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); }
+    .kpi-val { font-family: var(--font-display); font-size: 25px; font-weight: 800; line-height: 1.1; margin: 4px 0 2px; }
+    .kpi-sub { font-size: 11.5px; color: var(--text-sec); }
+
+    .rules-strip { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    .rule-card {
+      background: var(--bg-canvas); border: 1px solid var(--border);
+      border-left: 3px solid var(--gold); border-radius: 8px; padding: 12px 14px;
+    }
+    .rule-card.r-green  { border-left-color: var(--green); }
+    .rule-card.r-purple { border-left-color: var(--purple); }
+    .rule-card h4 {
+      margin: 0 0 4px; font-family: var(--font-display); font-size: 17.5px;
+      font-weight: 800; letter-spacing: 0.03em; text-transform: uppercase;
+    }
+    .rule-card p { margin: 0; font-size: 12.5px; color: var(--text-sec); }
+    .rule-card strong { color: var(--text); }
+
+    .local-note {
+      font-size: 11.5px; color: var(--text-muted);
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px;
+    }
+
+    /* Section Headings */
+    section[id] { scroll-margin-top: 68px; }
+    .sec-head {
+      display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between;
+      gap: 8px 16px; padding-bottom: 10px; border-bottom: 1px solid var(--border); margin-bottom: 16px;
+    }
+    .sec-head h3 {
+      margin: 0; font-family: var(--font-display); font-size: 29px; font-weight: 800;
+      letter-spacing: 0.03em; text-transform: uppercase; display: flex; align-items: center; gap: 10px;
+    }
+    .sec-num {
+      font-family: var(--font-mono); font-size: 12.5px; padding: 2px 8px; border-radius: 4px;
+      background: var(--gold-bg); border: 1px solid var(--gold-bd); color: var(--gold);
+    }
+    .sec-sub { font-size: 12.5px; color: var(--text-muted); }
+
+    /* Phase Cards */
+    .phases { display: flex; flex-direction: column; gap: 20px; }
+    .phase-card {
+      background: var(--bg-panel); border: 1px solid var(--border);
+      border-radius: 10px; overflow: hidden; transition: border-color 180ms;
+    }
+    .phase-card.is-current-phase {
+      border-color: var(--gold-bd);
+      box-shadow: 0 0 0 1px rgba(230, 177, 52, 0.25);
+    }
+    .phase-head {
+      padding: 14px 18px; background: var(--bg-elevated); border-bottom: 1px solid var(--border);
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px;
+    }
+    .phase-head-left { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    .phase-badge {
+      font-family: var(--font-display); font-size: 15.5px; font-weight: 800;
+      letter-spacing: 0.06em; text-transform: uppercase; padding: 3px 9px;
+      border-radius: 5px; white-space: nowrap;
+    }
+    .pb-0 { background: var(--red-bg); color: #ff8f86; border: 1px solid var(--red-bd); }
+    .pb-1 { background: var(--green-bg); color: var(--green); border: 1px solid var(--green-bd); }
+    .pb-2 { background: var(--purple-bg); color: #d4b2ff; border: 1px solid var(--purple-bd); }
+    .pb-3 { background: var(--gold-bg); color: var(--gold); border: 1px solid var(--gold-bd); }
+    .pb-4 { background: var(--blue-bg); color: var(--blue); border: 1px solid var(--blue-bd); }
+
+    .now-badge {
+      display: none;
+      font-family: var(--font-mono); font-size: 10px; font-weight: 700;
+      padding: 2px 7px; border-radius: 4px;
+      background: var(--gold); color: #141210; text-transform: uppercase;
+    }
+    .phase-card.is-current-phase .now-badge { display: inline-block; }
+
+    .phase-title {
+      font-family: var(--font-display); font-size: 23px; font-weight: 800;
+      letter-spacing: 0.02em; text-transform: uppercase; line-height: 1.05;
+    }
+    .phase-meta { display: flex; flex-wrap: wrap; gap: 7px; font-family: var(--font-mono); font-size: 11.5px; }
+    .meta-chip {
+      padding: 3px 8px; border-radius: 4px; background: var(--bg-canvas);
+      border: 1px solid var(--border); color: var(--text-sec);
+    }
+    .meta-chip strong { color: var(--text); }
+    .phase-prog {
+      font-family: var(--font-mono); font-size: 11.5px; font-weight: 700;
+      padding: 3px 8px; border-radius: 4px; background: var(--green-bg);
+      border: 1px solid var(--green-bd); color: var(--green);
+    }
+
+    .phase-body {
+      padding: 16px 18px; display: grid; grid-template-columns: 1.42fr 0.58fr; gap: 18px;
+    }
+
+    /* Step-by-Step Checklist Items */
+    .checklist { display: flex; flex-direction: column; gap: 9px; }
+    .chk-item {
+      display: flex; align-items: flex-start; gap: 11px; padding: 11px 13px;
+      background: var(--bg-canvas); border: 1px solid var(--border);
+      border-radius: 8px; cursor: pointer; transition: 120ms;
+      scroll-margin-top: 84px;
+    }
+    .chk-item:hover { border-color: var(--border-strong); background: #191613; }
+    .chk-item.done { border-color: rgba(46, 212, 106, 0.32); background: rgba(46, 212, 106, 0.04); opacity: 0.68; }
+    .chk-item.done .chk-title { text-decoration: line-through; color: var(--text-muted); }
+    .chk-item.flash-focus { border-color: var(--gold); box-shadow: 0 0 0 2px rgba(230, 177, 52, 0.35); }
+
+    .chk-item input[type="checkbox"] {
+      appearance: none; width: 19px; height: 19px; border-radius: 4px;
+      border: 1.5px solid var(--border-strong); background: var(--bg-panel);
+      margin-top: 2px; flex-shrink: 0; cursor: pointer; display: grid; place-items: center;
+    }
+    .chk-item input[type="checkbox"]:checked { background: var(--green); border-color: var(--green); }
+    .chk-item input[type="checkbox"]:checked::after {
+      content: "✓"; color: #0e1610; font-weight: 900; font-size: 13px; line-height: 1;
+    }
+
+    .chk-body { flex: 1; min-width: 0; }
+    .chk-top {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 6px; margin-bottom: 4px;
+    }
+    .chk-title-wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; }
+    .step-num {
+      font-family: var(--font-mono); font-size: 10.5px; font-weight: 700;
+      padding: 1px 6px; border-radius: 3px; background: var(--bg-elevated);
+      border: 1px solid var(--border-strong); color: var(--gold);
+    }
+    .chk-title { font-weight: 700; font-size: 14px; color: var(--text); }
+    .chk-tags { display: flex; gap: 5px; flex-wrap: wrap; }
+
+    .who-tag {
+      font-family: var(--font-mono); font-size: 10px; font-weight: 700;
+      padding: 1px 6px; border-radius: 3px; background: var(--bg-elevated);
+      border: 1px solid var(--border-strong); color: var(--text-sec);
+    }
+    .who-tag.named {
+      background: rgba(230, 177, 52, 0.14);
+      border-color: rgba(230, 177, 52, 0.45);
+      color: #ffe08a;
+    }
+    .role-mention {
+      font-weight: 700;
+      color: var(--text);
+    }
+    .role-mention.named {
+      color: #ffe08a;
+      background: rgba(230, 177, 52, 0.12);
+      border: 1px solid rgba(230, 177, 52, 0.30);
+      padding: 0 5px;
+      border-radius: 3px;
+    }
+    .chk-item.filter-dim { display: none; }
+
+    /* Hero Clan Roster Setup */
+    .roster-box {
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .roster-head {
+      display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px;
+    }
+    .roster-head h4 {
+      margin: 0; font-family: var(--font-display); font-size: 17px; font-weight: 800;
+      letter-spacing: 0.04em; text-transform: uppercase; color: var(--gold);
+    }
+    .roster-head span { font-size: 11.5px; color: var(--text-muted); }
+    .roster-grid {
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px;
+    }
+    .roster-field {
+      display: flex; flex-direction: column; gap: 4px;
+      padding: 8px 9px; border-radius: 6px;
+      background: var(--bg-panel); border: 1px solid var(--border);
+      border-top: 2px solid var(--gold);
+    }
+    .roster-field.rf-arch { border-top-color: var(--gold); }
+    .roster-field.rf-arms { border-top-color: var(--red); }
+    .roster-field.rf-cars { border-top-color: var(--blue); }
+    .roster-field.rf-prod { border-top-color: var(--green); }
+    .roster-field label {
+      font-size: 11px; font-weight: 700; color: var(--text);
+      display: flex; justify-content: space-between; gap: 4px;
+    }
+    .roster-field label small { font-family: var(--font-mono); color: var(--text-muted); font-weight: 600; }
+    .roster-field input {
+      width: 100%; background: var(--bg-canvas); border: 1px solid var(--border-strong);
+      border-radius: 4px; color: var(--text); font-family: var(--font-body);
+      font-size: 12.5px; font-weight: 600; padding: 5px 8px;
+    }
+    .roster-field input:focus { outline: none; border-color: var(--gold); }
+
+    /* Step Role Filter Bar */
+    .role-filter-bar {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
+      margin-bottom: 14px;
+    }
+    .rf-lbl {
+      font-size: 11px; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.06em; color: var(--text-muted); margin-right: 2px;
+    }
+    .rf-pill {
+      background: var(--bg-panel); border: 1px solid var(--border);
+      border-radius: 5px; color: var(--text-sec);
+      font-family: var(--font-body); font-size: 12px; font-weight: 700;
+      padding: 5px 10px; cursor: pointer; transition: 120ms;
+    }
+    .rf-pill:hover { background: var(--bg-elevated); border-color: var(--border-strong); color: var(--text); }
+    .rf-pill.active { background: var(--gold-bg); border-color: var(--gold-bd); color: var(--gold); }
+    .prio-tag {
+      font-family: var(--font-mono); font-size: 10px; font-weight: 700;
+      padding: 1px 6px; border-radius: 3px; text-transform: uppercase;
+    }
+    .p-crit { background: var(--red-bg); color: #ff948c; border: 1px solid var(--red-bd); }
+    .p-high { background: var(--gold-bg); color: var(--gold); border: 1px solid var(--gold-bd); }
+    .p-eco  { background: var(--green-bg); color: var(--green); border: 1px solid var(--green-bd); }
+    .p-pvp  { background: var(--purple-bg); color: #d6b8ff; border: 1px solid var(--purple-bd); }
+
+    .chk-desc { font-size: 12.5px; color: var(--text-sec); line-height: 1.5; }
+    .chk-desc strong { color: var(--text); }
+    .chk-substeps {
+      margin: 6px 0 0; padding-left: 17px; font-size: 12px; color: var(--text-sec);
+      display: flex; flex-direction: column; gap: 3px;
+    }
+    .chk-why {
+      margin-top: 6px; padding: 5px 8px; border-radius: 4px;
+      background: rgba(230, 177, 52, 0.06); border-left: 2px solid var(--gold);
+      font-size: 11.5px; color: #dcd2c4;
+    }
+
+    /* Phase Side Column */
+    .phase-side { display: flex; flex-direction: column; gap: 11px; }
+    .side-box {
+      background: var(--bg-canvas); border: 1px solid var(--border);
+      border-radius: 7px; padding: 12px 14px;
+    }
+    .side-box.warn { border-left: 3px solid var(--gold); }
+    .side-box.tip  { border-left: 3px solid var(--green); }
+    .side-box.info { border-left: 3px solid var(--blue); }
+    .side-box h5 {
+      margin: 0 0 7px; font-family: var(--font-display); font-size: 16px;
+      font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; color: var(--gold);
+    }
+    .side-box.tip h5  { color: var(--green); }
+    .side-box.info h5 { color: var(--blue); }
+    .side-box ul {
+      margin: 0; padding-left: 16px; font-size: 12px; color: var(--text-sec);
+      display: flex; flex-direction: column; gap: 5px;
+    }
+    .side-box strong { color: var(--text); }
+
+    .budget-table { width: 100%; border-collapse: collapse; font-size: 12px; margin-top: 4px; }
+    .budget-table td { padding: 4px 0; border-bottom: 1px dashed var(--border); color: var(--text-sec); }
+    .budget-table tr:last-child td { border-bottom: none; font-weight: 700; color: var(--text); padding-top: 6px; }
+    .budget-table td:last-child { text-align: right; font-family: var(--font-mono); color: var(--gold); }
+
+    /* Roles Grid */
+    .roles-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+    .role-card {
+      background: var(--bg-panel); border: 1px solid var(--border); border-top: 3px solid var(--gold);
+      border-radius: 9px; padding: 15px; display: flex; flex-direction: column; gap: 9px;
+    }
+    .role-card.rc-arch { border-top-color: var(--gold); }
+    .role-card.rc-arms { border-top-color: var(--red); }
+    .role-card.rc-cars { border-top-color: var(--blue); }
+    .role-card.rc-prod { border-top-color: var(--green); }
+    .role-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .role-title { font-family: var(--font-display); font-size: 20px; font-weight: 800; letter-spacing: 0.03em; text-transform: uppercase; line-height: 1.05; }
+    .role-count {
+      font-family: var(--font-mono); font-size: 11px; font-weight: 700;
+      padding: 2px 7px; border-radius: 4px; background: var(--bg-elevated);
+      border: 1px solid var(--border-strong); color: var(--text-sec); white-space: nowrap;
+    }
+    .role-input {
+      width: 100%; background: var(--bg-canvas); border: 1px solid var(--border);
+      border-radius: 5px; color: var(--text); font-family: var(--font-body);
+      font-size: 12px; padding: 6px 9px;
+    }
+    .role-input:focus { outline: none; border-color: var(--gold); }
+    .role-list { margin: 0; padding-left: 16px; font-size: 12.5px; color: var(--text-sec); display: flex; flex-direction: column; gap: 4px; }
+    .role-list strong { color: var(--text); }
+    .role-save { margin-top: auto; padding-top: 8px; border-top: 1px dashed var(--border); font-family: var(--font-mono); font-size: 11px; color: var(--gold); }
+
+    /* Shipment Order Tabs (with separate Unlock vs Buy columns) */
+    .ship-box {
+      margin-top: 16px; background: var(--bg-panel); border: 1px solid var(--border);
+      border-radius: 10px; overflow: hidden;
+    }
+    .ship-tabs {
+      display: flex; flex-wrap: wrap; gap: 4px; padding: 10px 14px;
+      background: var(--bg-elevated); border-bottom: 1px solid var(--border);
+    }
+    .ship-tab {
+      background: transparent; border: 1px solid transparent; color: var(--text-sec);
+      font-family: var(--font-display); font-size: 15.5px; font-weight: 800;
+      letter-spacing: 0.04em; text-transform: uppercase; padding: 5px 11px;
+      border-radius: 5px; cursor: pointer; transition: 120ms;
+    }
+    .ship-tab:hover { background: var(--bg-hover); color: var(--text); }
+    .ship-tab.active { background: var(--bg-canvas); border-color: var(--gold-bd); color: var(--gold); }
+    .ship-content { padding: 15px 16px; }
+    .ship-pane { display: none; }
+    .ship-pane.active { display: block; }
+    .ship-legend {
+      font-size: 11.5px; color: var(--text-muted); margin-bottom: 10px;
+    }
+    .ship-chain { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    .ship-tier {
+      background: var(--bg-canvas); border: 1px solid var(--border);
+      border-radius: 7px; padding: 11px 13px;
+    }
+    .ship-tier h5 {
+      margin: 0 0 8px; font-family: var(--font-display); font-size: 16.5px;
+      font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase;
+      display: flex; justify-content: space-between;
+    }
+    .ship-table { width: 100%; border-collapse: collapse; font-size: 11.5px; }
+    .ship-table th {
+      text-align: left; font-size: 9.5px; text-transform: uppercase; letter-spacing: 0.05em;
+      color: var(--text-muted); padding: 0 4px 5px; border-bottom: 1px solid var(--border);
+    }
+    .ship-table th:nth-child(2), .ship-table th:nth-child(3),
+    .ship-table td:nth-child(2), .ship-table td:nth-child(3) { text-align: right; white-space: nowrap; }
+    .ship-table td { padding: 5px 4px; border-bottom: 1px dashed #25211d; color: var(--text-sec); }
+    .ship-table tr:last-child td { border-bottom: none; }
+    .ship-table td strong { color: var(--text); }
+    .ship-u { font-family: var(--font-mono); color: #d3b0ff; font-size: 11px; }
+    .ship-b { font-family: var(--font-mono); color: var(--gold); font-size: 11px; }
+
+    /* Grids & Panels */
+    .two-col { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .panel {
+      background: var(--bg-panel); border: 1px solid var(--border);
+      border-radius: 10px; padding: 17px 19px; display: flex; flex-direction: column; gap: 12px;
+      min-width: 0;
+    }
+    .panel h4 {
+      margin: 0; font-family: var(--font-display); font-size: 21px; font-weight: 800;
+      letter-spacing: 0.03em; text-transform: uppercase;
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px;
+      padding-bottom: 8px; border-bottom: 1px solid var(--border);
+    }
+    .panel h4 span { font-family: var(--font-mono); font-size: 11px; color: var(--text-muted); font-weight: 600; }
+
+    /* Mobile-safe table wrapper */
+    .table-scroll {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .data-table { width: 100%; border-collapse: collapse; font-size: 12.5px; min-width: 520px; }
+    .data-table.compact { min-width: 0; }
+    .data-table th {
+      text-align: left; font-size: 10.5px; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.06em; color: var(--text-muted); padding: 6px 8px 8px; border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    .data-table td { padding: 7.5px 8px; border-bottom: 1px solid #26221d; color: var(--text-sec); vertical-align: top; }
+    .data-table tr:last-child td { border-bottom: none; }
+    .data-table tr.hl-row { background: rgba(46, 212, 106, 0.08); }
+    .data-table tr.hl-gold { background: rgba(230, 177, 52, 0.08); }
+    .data-table td strong { color: var(--text); }
+    .mono { font-family: var(--font-mono); font-weight: 600; }
+    .c-gold   { color: var(--gold) !important; }
+    .c-green  { color: var(--green) !important; }
+    .c-purple { color: #d3b0ff !important; }
+    .c-red    { color: #ff8e86 !important; }
+    .c-blue   { color: var(--blue) !important; }
+
+    /* Interactive Laundering Calculator */
+    .calc-grid {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px; align-items: end;
+    }
+    .calc-field { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+    .calc-field label {
+      font-size: 10.5px; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.04em; color: var(--text-muted); line-height: 1.25;
+    }
+    .calc-field select, .calc-field input[type="number"] {
+      width: 100%; min-width: 0;
+      background: var(--bg-canvas); border: 1px solid var(--border-strong);
+      border-radius: 5px; color: var(--text); font-family: var(--font-mono);
+      font-size: 12px; padding: 6px 8px;
+    }
+    .calc-check {
+      display: flex; align-items: center; gap: 7px; font-size: 12px; font-weight: 600;
+      color: var(--text-sec); cursor: pointer;
+    }
+    .calc-out {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px;
+      background: var(--bg-canvas); border: 1px solid var(--gold-bd);
+      border-radius: 8px; padding: 12px;
+    }
+    .calc-stat-lbl { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted); }
+    .calc-stat-val { font-family: var(--font-mono); font-size: 17.5px; font-weight: 700; color: var(--green); margin-top: 2px; }
+    .calc-stat-sub { font-size: 11px; color: var(--text-sec); margin-top: 2px; line-height: 1.35; }
+
+    /* Heist Cards */
+    .heist-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .heist-card {
+      background: var(--bg-panel); border: 1px solid var(--border);
+      border-radius: 9px; padding: 16px 18px; display: flex; flex-direction: column; gap: 9px;
+    }
+    .heist-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+    .heist-pay { font-family: var(--font-mono); font-size: 18.5px; font-weight: 700; color: var(--green); }
+    .heist-name { font-family: var(--font-display); font-size: 23px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.02em; }
+    .heist-kv {
+      font-size: 12.5px; color: var(--text-sec); display: flex; flex-direction: column;
+      gap: 4px; padding-top: 7px; border-top: 1px dashed var(--border);
+    }
+    .heist-kv strong { color: var(--text); }
+    .heist-steps {
+      margin: 4px 0 0; padding: 8px 10px 8px 24px; background: var(--bg-canvas);
+      border: 1px solid var(--border); border-radius: 6px; font-size: 12px; color: var(--text-sec);
+      display: flex; flex-direction: column; gap: 4px;
+    }
+    .heist-steps strong { color: var(--text); }
+
+    /* Compact Conflict Schedule */
+    .tz-switch {
+      display: inline-flex; background: var(--bg-canvas); border: 1px solid var(--border);
+      border-radius: 4px; padding: 2px; gap: 2px;
+    }
+    .tz-btn {
+      background: transparent; border: none; color: var(--text-muted);
+      font-family: var(--font-mono); font-size: 10.5px; font-weight: 700;
+      padding: 2px 7px; border-radius: 3px; cursor: pointer;
+    }
+    .tz-btn.active { background: var(--bg-elevated); color: var(--gold); }
+
+    .conflict-slots {
+      display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px;
+    }
+    .cslot {
+      background: var(--bg-canvas); border: 1px solid var(--border);
+      border-radius: 5px; padding: 5px 8px; font-family: var(--font-mono); font-size: 11px;
+      display: flex; flex-direction: column; gap: 1px;
+    }
+    .cslot strong { color: var(--gold); font-size: 12px; }
+    .cslot span { color: var(--text-muted); font-size: 10px; }
+
+    /* Mistakes — FIXED: heading uses .mistake-title so inline <strong> inside <p> never breaks! */
+    .mistakes-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .mistake {
+      background: var(--bg-panel); border: 1px solid var(--border);
+      border-left: 3px solid var(--red); border-radius: 8px; padding: 12px 15px;
+    }
+    .mistake-title {
+      font-size: 13.5px; font-weight: 700; color: #ff9a92; margin: 0 0 4px;
+    }
+    .mistake p { margin: 0; font-size: 12.5px; color: var(--text-sec); }
+    .mistake p strong { color: var(--text); }
+
+    /* Footer */
+    .footer {
+      margin-top: 8px; padding-top: 16px; border-top: 1px solid var(--border);
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px;
+      font-size: 12px; color: var(--text-muted);
+    }
+    .footer a { color: var(--gold); text-decoration: none; font-weight: 700; }
+    .footer a:hover { text-decoration: underline; }
+
+    /* Tablet & Mobile Responsive */
+    @media (max-width: 1120px) {
+      .nav-links, .desktop-only { display: none; }
+      .menu-toggle { display: inline-flex; }
+      .kpi-grid, .roles-grid, .roster-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .phase-body, .two-col, .rules-strip, .mistakes-grid, .heist-grid, .ship-chain { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .topbar { padding: 8px 12px; gap: 8px; }
+      .brand-txt span { display: none; }
+      .prog-bar-mini { width: 40px; }
+      .container { padding: 14px 12px 48px; gap: 26px; }
+      .hero { padding: 16px 14px; }
+      .hero h2 { font-size: 28px; }
+      .kpi-grid, .roles-grid, .roster-grid, .calc-grid, .calc-out { grid-template-columns: 1fr; }
+      .phase-head, .phase-body, .panel { padding: 13px 12px; }
+      .sec-head h3 { font-size: 24px; }
+    }
+    @media print {
+      .topbar .nav-links, .topbar-right .btn, .mobile-drawer, .import-banner, .wipe-bar-actions { display: none !important; }
+      body { background: #141210; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sticky Single-Row Header (Desktop & Mobile ~54px) -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">RR</div>
+      <div class="brand-txt">
+        <h1>ROB RUN · WIPE PLAN</h1>
+        <span>6–8 SPIELER CLAN · BUILD 4055</span>
+      </div>
+    </div>
+
+    <nav class="nav-links" aria-label="Abschnitte">
+      <a href="#phasen">01 Plan (1–24)</a>
+      <a href="#rollen">02 Rollen &amp; Tree</a>
+      <a href="#distrikte">03 Distrikte</a>
+      <a href="#wirtschaft">04 Geldwäsche</a>
+      <a href="#heists">05 Heists</a>
+      <a href="#kits">06 Kits &amp; Zeiten</a>
+      <a href="#fehler">07 Fehler</a>
+    </nav>
+
+    <div class="topbar-right">
+      <div class="prog-pill" title="Abgehakte Schritte (lokal gespeichert)">
+        <span id="prog-text">0 / 24</span>
+        <div class="prog-bar-mini"><div id="prog-fill" class="prog-bar-fill"></div></div>
+      </div>
+      <button class="btn btn-primary desktop-only" id="btn-share-top" type="button">Stand teilen</button>
+      <button class="btn btn-ghost desktop-only" id="btn-reset-top" type="button">Reset</button>
+      <button class="btn desktop-only" type="button" onclick="window.print()">PDF</button>
+      <button class="btn menu-toggle" id="btn-menu" type="button" aria-label="Menü öffnen" aria-expanded="false">☰</button>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div id="mobile-drawer" class="mobile-drawer" aria-hidden="true">
+    <div class="mobile-drawer-links">
+      <a href="#phasen">01 Plan (1–24)</a>
+      <a href="#rollen">02 Rollen &amp; Tree</a>
+      <a href="#distrikte">03 Distrikte</a>
+      <a href="#wirtschaft">04 Geldwäsche</a>
+      <a href="#heists">05 Grand Heists</a>
+      <a href="#kits">06 Kits &amp; Zeiten</a>
+      <a href="#fehler">07 Wipe-Fehler</a>
+    </div>
+    <div class="mobile-drawer-actions">
+      <button class="btn btn-primary" id="btn-share-mob" type="button">Stand als Link kopieren</button>
+      <button class="btn btn-ghost" id="btn-reset-mob" type="button">Reset</button>
+      <button class="btn" type="button" onclick="window.print()">PDF / Drucken</button>
+    </div>
+  </div>
+
+  <!-- Shared Link Import Confirmation Banner (never silently overwrites localStorage) -->
+  <div id="import-banner" class="import-banner hidden" role="alert">
+    <div id="import-banner-text">Geteilter Clan-Stand im Link gefunden.</div>
+    <div class="import-actions">
+      <button class="btn btn-green" id="btn-import-accept" type="button">Stand übernehmen</button>
+      <button class="btn btn-ghost" id="btn-import-ignore" type="button">Ignorieren</button>
+    </div>
+  </div>
+
+  <main class="container">
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-top">
+        <div>
+          <div class="hero-eyebrow">CLAN WIPE-PLAYBOOK · BUILD 4055 (DATENSTAND 27.11.2026)</div>
+          <h2>24-Schritte Wipe-Plan für 6–8 Spieler</h2>
+          <p class="hero-lead">
+            Jeder State läuft 7 Tage bis zum <em>Federal Raid</em>. Dieser Plan legt für euren Clan die Prioritäten von Minute 0 bis Tag 7 fest: Solo-Notoriety in Stunde 1 nutzen, eigene Siedlung in <strong>Dustbowl (T1)</strong> mit 8 Trailern aufbauen (ohne Lennys 50&nbsp;% Gebühr), nach <strong>Rivertown (T2)</strong> umziehen, Grand Heists abfarmen und in <strong>Highlands (T3)</strong> maximale Jail Time sichern.
+          </p>
+        </div>
+      </div>
+
+      <!-- Live Wipe Timer & Continue Action Bar -->
+      <div class="wipe-bar">
+        <div class="wipe-status-left">
+          <span class="wipe-live-pill" id="wipe-live-pill">Tag 1 / 7 · Phase 0</span>
+          <label class="wipe-start-field">
+            <span>Wipe-Start:</span>
+            <input id="wipe-start-input" type="datetime-local" />
+          </label>
+        </div>
+        <div class="wipe-bar-actions">
+          <button class="btn btn-green" id="btn-next-step" type="button">Weiter bei Schritt 1 →</button>
+          <button class="btn btn-primary" id="btn-share-hero" type="button">Stand als Link teilen</button>
+        </div>
+      </div>
+
+      <!-- Clan Roster Input Right at the Top (populates all 24 steps, role cards & trees live) -->
+      <div class="roster-box">
+        <div class="roster-head">
+          <h4>Euer Clan-Kader (6–8 Spieler)</h4>
+          <span>Namen hier eintragen — sie erscheinen automatisch in allen 24 Schritten, Trees &amp; im Share-Link</span>
+        </div>
+        <div class="roster-grid">
+          <div class="roster-field rf-arch">
+            <label for="hero-role-arch">1. Architekt &amp; Bank <small>1 Spieler</small></label>
+            <input id="hero-role-arch" data-role-id="role-arch" placeholder="z. B. Syn" />
+          </div>
+          <div class="roster-field rf-arms">
+            <label for="hero-role-arms">2. Waffen &amp; Gear <small>1–2 Spieler</small></label>
+            <input id="hero-role-arms" data-role-id="role-arms" placeholder="z. B. Bambo, Max" />
+          </div>
+          <div class="roster-field rf-cars">
+            <label for="hero-role-cars">3. Fuhrpark &amp; Tuning <small>1–2 Spieler</small></label>
+            <input id="hero-role-cars" data-role-id="role-cars" placeholder="z. B. Lukas" />
+          </div>
+          <div class="roster-field rf-prod">
+            <label for="hero-role-prod">4. Eco, Labs &amp; Barter <small>2–3 Spieler</small></label>
+            <input id="hero-role-prod" data-role-id="role-prod" placeholder="z. B. Tobi, Jan, Nico" />
+          </div>
+        </div>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi">
+          <div class="kpi-lbl">EU Server-Start</div>
+          <div class="kpi-val c-gold">17:00 UTC</div>
+          <div class="kpi-sub">18:00 MEZ (Winter) / 19:00 MESZ (Sommer)</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-lbl">Empfohlene Base-Route</div>
+          <div class="kpi-val c-green">Dust → River → High</div>
+          <div class="kpi-sub">T1 Waffen/Gear → T2 Lab+Reservoir → T3 Alle Boni</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-lbl">Squad-Aufteilung</div>
+          <div class="kpi-val c-purple">2×3 + 1×2</div>
+          <div class="kpi-sub">Party-Cap 3 · Stunde 0–1 solo (+35&nbsp;% Hehler)</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-lbl">Forschungs-Ersparnis</div>
+          <div class="kpi-val c-blue">4 Rollen-Trees</div>
+          <div class="kpi-sub">Alle 171 Shipments kosten 36,13 Mio. $ pro Person</div>
+        </div>
+      </div>
+
+      <div class="rules-strip">
+        <div class="rule-card r-green">
+          <h4>1. Solo-Notoriety in Stunde 0–1</h4>
+          <p>Ein 3er-Trupp startet auf <strong>Stufe 1 (+0&nbsp;%)</strong>, ein Duo auf <strong>Stufe 2 (+10&nbsp;%)</strong>, ein Solo-Spieler auf <strong>Stufe 4 (+35&nbsp;% Loot / +15&nbsp;% Cargo)</strong>. Bis die Dustbowl-Trailer stehen, farmt und verkauft ihr solo.</p>
+        </div>
+        <div class="rule-card">
+          <h4>2. Fresh-Server-Fenster nutzen</h4>
+          <p>Auf frischen Servern spawnen Polizisten anfangs <strong>nur mit Pistolen</strong>. Nutzt die ersten Stunden für <strong>Strip Club (bis 122k $)</strong>, <strong>Cottage house9 (bis 99k $)</strong> und <strong>Gas Station (bis 91k $)</strong>.</p>
+        </div>
+        <div class="rule-card r-purple">
+          <h4>3. Base-Laptop statt Stadt-Shop</h4>
+          <p>Stadt-Shops kosten <strong>300&nbsp;% (3× Listenpreis)</strong> und verkaufen keine Mini Drills. Jeder Spezialist forscht nur in seinem Baum und kauft am Base-Laptop für alle.</p>
+        </div>
+      </div>
+
+      <div class="local-note">
+        <span>Hinweis: Häkchen, Rollen-Namen und Wipe-Start liegen lokal in deinem Browser. Nutze <strong>„Stand als Link teilen“</strong>, um den aktuellen Stand im Clan-Discord abzugleichen.</span>
+        <span>Preis-Hinweis: <strong>Freischalten</strong> = Shipment-Forschung bei Lenny · <strong>Kauf</strong> = Listenpreis am Base-Laptop.</span>
+      </div>
+    </section>
+
+    <!-- SECTION 01: 24-STEP PLAN RIGHT UP FRONT -->
+    <section id="phasen">
+      <div class="sec-head">
+        <h3><span class="sec-num">01</span> Step-by-Step Wipe-Plan (Schritte 1–24)</h3>
+        <span class="sec-sub">In fester Reihenfolge abarbeiten · Die aktuelle Phase wird nach eurem Wipe-Start markiert</span>
+      </div>
+
+      <div class="role-filter-bar" role="group" aria-label="Nach Rolle filtern">
+        <span class="rf-lbl">Aufgaben filtern:</span>
+        <button class="rf-pill active" data-rf="all" type="button">Alle Schritte (24)</button>
+        <button class="rf-pill" data-rf="arch" type="button" data-rf-base="Architekt">Architekt</button>
+        <button class="rf-pill" data-rf="arms" type="button" data-rf-base="Waffen">Waffen</button>
+        <button class="rf-pill" data-rf="cars" type="button" data-rf-base="Fuhrpark">Fuhrpark</button>
+        <button class="rf-pill" data-rf="prod" type="button" data-rf-base="Eco &amp; Labs">Eco &amp; Labs</button>
+      </div>
+
+      <div class="phases">
+
+        <!-- PHASE 0 -->
+        <article class="phase-card" data-phase="p0">
+          <div class="phase-head">
+            <div class="phase-head-left">
+              <span class="phase-badge pb-0">Phase 0</span>
+              <span class="now-badge">Aktuelle Phase</span>
+              <div class="phase-title">Minute 0–45 · Server-Start, Bank &amp; Solo-Cash-Sprint</div>
+            </div>
+            <div class="phase-meta">
+              <span class="meta-chip">Ziel: <strong>~345k $ Start-Pool</strong></span>
+              <span class="meta-chip">Cops: <strong>Nur Pistolen</strong></span>
+              <span class="phase-prog" data-phase-prog="p0">0 / 5</span>
+            </div>
+          </div>
+          <div class="phase-body">
+            <div class="checklist">
+              <label class="chk-item" data-roles="all">
+                <input type="checkbox" data-chk="s01" data-p="p0" />
+                <div class="chk-body">
+                  <div class="chk-top">
+                    <div class="chk-title-wrap"><span class="step-num">SCHRITT 1</span><span class="chk-title">Auf frischem EU-State joinen &amp; Grund-Settings setzen</span></div>
+                    <div class="chk-tags"><span class="who-tag">Alle 6–8</span><span class="prio-tag p-crit">Min 0–3</span></div>
+                  </div>
+                  <div class="chk-desc">Alle joinen denselben frischen State (EU-Start <strong>17:00 UTC · 18:00 MEZ / 19:00 MESZ</strong>). In den Optionen automatische Annahme für Party-Einladungen &amp; Maske aktivieren und am Motel den kostenlosen <strong>Fukurou Spark</strong> mieten.</div>
+                </div>
+              </label>
+
+              <label class="chk-item" data-roles="all,arch">
+                <input type="checkbox" data-chk="s02" data-p="p0" />
+                <div class="chk-body">
+                  <div class="chk-top">
+                    <div class="chk-title-wrap"><span class="step-num">SCHRITT 2</span><span class="chk-title">Bankkonto eröffnen &amp; Clan gründen</span></div>
+                    <div class="chk-tags"><span class="who-tag" data-who="all+arch">Alle + Architekt</span><span class="prio-tag p-crit">Min 3–10</span></div>
+                  </div>
+                  <div class="chk-desc">Jeder räumt ein kleines Geschäft leer, verkauft beim Hehler und eröffnet bei der <strong>Looty Bay Bank</strong> sein Bankkonto (<strong>5.000 $</strong>). <span class="role-mention" data-role-ref="arch" data-fallback="Der Architekt">Der Architekt</span> gründet direkt den Clan (<strong>5.000 $</strong>), lädt alle ein und vergibt an 2–3 Spieler den Rang Offizier (nötig für Distrikt-Claims).</div>
+                  <div class="chk-why">Ohne Bankkonto kann kein Laundering Desk genutzt werden.</div>
+                </div>
+              </label>
+
+              <label class="chk-item" data-roles="all">
+                <input type="checkbox" data-chk="s03" data-p="p0" />
+                <div class="chk-body">
+                  <div class="chk-top">
+                    <div class="chk-title-wrap"><span class="step-num">SCHRITT 3</span><span class="chk-title">Solo-Farmrunde auf die 4 stärksten Standard-Gebäude</span></div>
+                    <div class="chk-tags"><span class="who-tag">Alle 6–8 (Solo)</span><span class="prio-tag p-crit">Stunde 0–1</span></div>
+                  </div>
+                  <div class="chk-desc">Bis die Dustbowl-Trailer stehen, bleibt jeder <strong>solo</strong> (Notoriety 4 = +35&nbsp;% Loot / +15&nbsp;% Cargo statt +0&nbsp;% im 3er-Trupp). Rotation im 3–4-Minuten-Respawn (alle ohne Werkzeug betretbar):</div>
+                  <ul class="chk-substeps">
+                    <li><strong>Strip Club:</strong> 79k–122k $ Basis (245 m zum Hehler)</li>
+                    <li><strong>Cottage (house9):</strong> 59k–99k $ Basis (160 m)</li>
+                    <li><strong>Gas Station:</strong> 46k–91k $ Basis (170 m)</li>
+                    <li><strong>Jewelry Store East:</strong> 4,5k–10,8k $ + Safes (nur 70 m zum Hehler)</li>
+                  </ul>
+                </div>
+              </label>
+
+              <label class="chk-item" data-roles="all,arms,prod">
+                <input type="checkbox" data-chk="s04" data-p="p0" />
+                <div class="chk-body">
+                  <div class="chk-top">
+                    <div class="chk-title-wrap"><span class="step-num">SCHRITT 4</span><span class="chk-title">Lockpicks &amp; Action Camera (Uncommon) mitnehmen</span></div>
+                    <div class="chk-tags"><span class="who-tag">Alle 6–8</span><span class="prio-tag p-high">Min 15–30</span></div>
+                  </div>
+                  <div class="chk-desc">Sobald das erste Startgeld da ist: <strong>Lockpicks</strong> (Freischalten 5k $, Kauf 99 $ am Laptop / 297 $ Stadt) für 56 lautlose Schlösser und die <strong>Action Camera Uncommon</strong> (Freischalten 5k $ → voll <strong>50.000 $</strong>) einstecken. Später auf Epic (voll 100k $) und Legendary (voll 200k $) wechseln.</div>
+                </div>
+              </label>
+
+              <label class="chk-item" data-roles="all,arch">
+                <input type="checkbox" data-chk="s05" data-p="p0" />
+                <div class="chk-body">
+                  <div class="chk-top">
+                    <div class="chk-title-wrap"><span class="step-num">SCHRITT 5</span><span class="chk-title">Bei Lenny nur 300k $ Start-Pool für <span class="role-mention" data-role-ref="arch" data-fallback="den Architekten">den Architekten</span> waschen</span></div>
+                    <div class="chk-tags"><span class="who-tag" data-who="all->arch">Alle → Architekt</span><span class="prio-tag p-eco">Min 25–45</span></div>
+                  </div>
+                  <div class="chk-desc">Lenny behält <strong>50&nbsp;% Gebühr</strong> (max. 100k $ in 27,8 Min pro Spieler). Wascht bei Lenny nur so viel, bis <span class="role-mention" data-role-ref="arch" data-fallback="der Architekt">der Architekt</span> <strong>300.000 $</strong> sauber hat (Freischalten 100k $ + Kauf Siedlung 200k $). Jedes weitere Schmutzgeld horten, bis eure Trailer in Schritt 7 stehen.</div>
+                </div>
+              </label>
+            </div>
+
+            <div class="phase-side">
+              <div class="side-box warn">
+                <h5>Start-Budget Phase 0</h5>
+                <table class="budget-table">
+                  <tr><td>8× Bankkonto (5k $)</td><td>40.000 $</td></tr>
+                  <tr><td>Clan-Gründung</td><td>5.000 $</td></tr>
+                  <tr><td>T1 Settlement (Freischalten)</td><td>100.000 $</td></tr>
+                  <tr><td>T1 Siedlung Dustbowl (Kauf)</td><td>200.000 $</td></tr>
+                  <tr><td>Gesamt Phase 0</td><td>345.000 $</td></tr>
+                </table>
+              </div>
+              <div class="side-box tip">
+                <h5>Loot-Check ab Minute 1</h5>
+                <ul>
+                  <li>Loot kurz im <strong>Rob Run Loot-Scanner</strong> prüfen: grüne Items verkaufen, <strong>Special (150k $) &amp; Unique (500k $)</strong> Collections aufheben.</li>
+                  <li><strong>Casino-Chips</strong> nie beim Hehler verkaufen (dort nur 10 $).</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- PHASE 1 -->
+        <article class="phase-card" data-phase="p1">
+          <div class="phase-head">
+            <div class="phase-head-left">
+              <span class="phase-badge pb-1">Phase 1</span>
+              <span class="now-badge">Aktuelle Phase</span>
+              <div class="phase-title">Stunde 1–4 · Dustbowl-Siedlung, 8× Trailer, T1-Kits &amp; 3v3-Businesses</div>
+            </div>
+            <div class="phase-meta">
+              <span class="meta-chip">Ort: <strong>Dustbowl (T1)</strong></span>
+              <span class="meta-chip">Wäsche: <strong>100&nbsp;% ohne Lenny-Cut</strong></span>
+              <span class="phase-prog" data-phase-prog="p1">0 / 5</span>
+            </div>
+          </div>
+          <div class="phase-body">
+            <div class="checklist">
+              <label class="chk-item" data-roles="arch">
+                <input type="checkbox" data-chk="s06" data-p="p1" />
+                <div class="chk-body">
+                  <div class="chk-top">
+                    <div class="chk-title-wrap"><span class="step-num">SCHRITT 6</span><span class="chk-title">Clan-Siedlung in Dustbowl kaufen</span></div>
+                    <div class="chk-tags"><span class="who-tag" data-who="arch">Architekt</span><span class="prio-tag p-crit">Std 0.5–1</span></div>
+                  </div>
+                  <div class="chk-desc"><span class="role-mention" data-role-ref="arch" data-fallback="Architekt">Architekt</span> kauft eine Siedlung in <strong>Dustbowl</strong> (Freischalten 100k $ + Kauf <strong>200.000 $</strong>). Ausweichziel falls belegt: <strong>Cascadas</strong>.</div>
+                  <div class="chk-why">Dustbowl ist der einzige T1-Distrikt mit Arms Factory (−15&nbsp;% Waffen), Gear Factory (−10&nbsp;% Gear) und Bunker (+3 Def). Die 5&nbsp;% Siedlungssteuer gehen an <span class="role-mention" data-role-ref="arch" data-fallback="den eigenen Architekten">den eigenen Architekten</span>.</div>
+                </div>
+              </label>
+
+              <label class="chk-item" data-roles="all">
+                <input type="checkbox" data-chk="s07" data-p="p1" />
+                <div class="chk-body">
+                  <div class="chk-top">
+                    <div class="chk-title-wrap"><span class="step-num">SCHRITT 7</span><span class="chk-title">Alle 6–8 mieten Plots in Dustbowl &amp; bauen Trailer + Grundmöbel</span></div>
+                    <div class="chk-tags"><span class="who-tag">Alle 6–8</span><span class="prio-tag p-crit">Std 1–1.5</span></div>
+                  </div>
+                  <div class="chk-desc">Jeder schaltet <strong>Land Plot Title T1</strong> frei (50k $), mietet seinen Plot (<strong>100.000 $</strong>) in der Clan-Siedlung und stellt:</div>
+                  <ul class="chk-substeps">
+                    <li><strong>Trailer (Kauf 10k $):</strong> enthält den Lv.1 Laundering Desk (5 Mio. $ Kapazität, 1 Counter-Slot).</li>
+                    <li><strong>First Aid Cabinet (Freischalten 5k $):</strong> dient als Respawn-Punkt.</li>
+                    <li><strong>Cargo Workbench &amp; Collection Table (je 5k $ Freischalten).</strong></li>
+                  </ul>
+                  <div class="chk-why">Schmutzgeld auf 1–2 Desks bündeln (ab 250k +15&nbsp;%, 500k +25&nbsp;%, 1M +35&nbsp;%, 2,5M +50&nbsp;%, 5M +70&nbsp;%), statt es kleckerweise auf 8 Desks zu verteilen.</div>
+                </div>
+              </label>
+
+              <label class="chk-item" data-roles="arms,cars">
+                <input type="checkbox" data-chk="s08" data-p="p1" />
+                <div class="chk-body">
+                  <div class="chk-top">
+                    <div class="chk-title-wrap"><span class="step-num">SCHRITT 8</span><span class="chk-title">T1-Kampfkits (38,8k $) &amp; 2× Longhorn Van am Base-Laptop kaufen</span></div>
+                    <div class="chk-tags"><span class="who-tag" data-who="arms+cars">Waffen + Fuhrpark</span><span class="prio-tag p-high">Std 1.5–2.5</span></div>
+                  </div>
+                  <div class="chk-desc"><span class="role-mention" data-role-ref="arms" data-fallback="Waffen-Lead">Waffen-Lead</span> besorgt am Laptop für alle das <strong>T1-Kit (Kauf 38.840 $: KL-545 Mk1, Medium Armor, 5× Steel Plates, 5× Painkillers, Sports Bag 30 Zellen, 20 Lockpicks)</strong>. <span class="role-mention" data-role-ref="cars" data-fallback="Fuhrpark-Lead">Fuhrpark-Lead</span> besorgt 2× <strong>Longhorn Van</strong> (Freischalten 50k $ / Kauf <strong>180.000 $</strong>, 6→12 Frachtplätze) + Car Garage (Freischalten 10k $ / Kauf 25k $).</div>
+                </div>
+              </label>
+
+              <label class="chk-item" data-roles="prod,all">
+                <input type="checkbox" data-chk="s09" data-p="p1" />
+                <div class="chk-body">
+                  <div class="chk-top">
+                    <div class="chk-title-wrap"><span class="step-num">SCHRITT 9</span><span class="chk-title">Contraband Workbench &amp; Grow Room auf allen Plots starten</span></div>
+                    <div class="chk-tags"><span class="who-tag" data-who="prod+all">Eco-Bosse + Alle</span><span class="prio-tag p-eco">Std 2–4</span></div>
+                  </div>
+                  <div class="chk-desc"><span class="role-mention" data-role-ref="prod" data-fallback="Eco-Bosse">Eco-Bosse</span> liefern Module &amp; Büsche für alle Plots (je 2 Nebengebäude):</div>
+                  <ul class="chk-substeps">
+                    <li><strong>Contraband Workbench</strong> (Freischalten 20k $ / Kauf 20k $) + Label Printer Unc (+15&nbsp;%): 10k $ Cargo (im Distrikt 5k $) wird in 25–30 Min zu 35k $ Premium Cargo.</li>
+                    <li><strong>Grow Room + Grow Table</strong> (Freischalten 150k + 30k $ / Bau-Starter <strong>140.000 $</strong> + Büsche): 6 Uncommon Büsche bringen 72k $/h pro Plot (~576k $/h bei 8 Plots; Büsche wachsen endlos nach).</li>
+                    <li><strong>Banknote Counter Unc (+15&nbsp;%)</strong> (Freischalten 10k $) in jeden Trailer-Desk setzen.</li>
+                  </ul>
+                </div>
+              </label>
+
+              <label class="chk-item" data-roles="all,arms">
+                <input type="checkbox" data-chk="s10" data-p="p1" />
+                <div class="chk-body">
+                  <div class="chk-top">
+                    <div class="chk-title-wrap"><span class="step-num">SCHRITT 10</span><span class="chk-title">Erste 2× 3v3 Business-Konflikte gleichzeitig spielen</span></div>
+                    <div class="chk-tags"><span class="who-tag">2× 3er-Squads</span><span class="prio-tag p-pvp">Alle 4 Std.</span></div>
+                  </div>
+                  <div class="chk-desc">Business-Konflikte laufen alle 4 Stunden (z. B. Abend-Fenster: Claim 18:00–20:30 MEZ, Kampf <strong>21:30 MEZ</strong>). Bietet parallel auf 2 günstige <strong>3v3-Businesses</strong> (Mindestgebot 50k $ → <strong>250.000 $ Reward</strong>, z. B. Cafés, Pharmacies, Convenience/Electronics Stores). Vor Konflikt-Start die Party verlassen.</div>
+                </div>
+              </label>
+            </div>
+
+            <div class="phase-side">
+              <div class="side-box warn">
+                <h5>Bau- &amp; Kauf-Budget / Spieler (Phase 1)</h5>
+                <table class="budget-table">
+                  <tr><td>Land Plot T1 (Unlock + Miete)</td><td>150.000 $</td></tr>
+                  <tr><td>Trailer + Basis-Möbel (Kauf)</td><td>25.000 $</td></tr>
+                  <tr><td>Contraband Bench (Kauf)</td><td>20.000 $</td></tr>
+                  <tr><td>Grow Room + Tisch (Bau)</td><td>140.000 $</td></tr>
+                  <tr><td>T1 Kampf-Kit (Laptop-Kauf)</td><td>38.840 $</td></tr>
+                  <tr><td>Gesamt pro Spieler</td><td>~374.000 $</td></tr>
+                </table>
+              </div>
+              <div class="side-box info">
+                <h5>Squad-Umstellung ab Phase 1</h5>
+                <ul>
+                  <li>Ab jetzt in <strong>2× 3er-Squads</strong> (+ ggf. 1 Duo) mit Vans und T1-Kits farmen.</li>
+                  <li>1 Fahrer bleibt beim Van und lädt Fracht; 2 Spieler leeren Gebäude.</li>
+                  <li>Bei Notoriety 4–5 erst verkaufen, bevor riskante Kämpfe gesucht werden.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- PHASE 2 -->
+        <article class="phase-card" data-phase="p2">
+          <div class="phase-head">
+            <div class="phase-head-left">
+              <span class="phase-badge pb-2">Phase 2</span>
+              <span class="now-badge">Aktuelle Phase</span>
+              <div class="phase-title">Tag 1 Abend – Tag 2 · Umzug nach Rivertown (T2), BMW &amp; 6v6-Businesses</div>
+            </div>
+            <div class="phase-meta">
+              <span class="meta-chip">Ort: <strong>Rivertown (T2)</strong></span>
+              <span class="meta-chip">Autos: <strong>Royal E (BMW) + Titan</strong></span>
+              <span class="phase-prog" data-phase-prog="p2">0 / 5</span>
+            </div>
+          </div>
+          <div class="phase-body">
+            <div class="checklist">
+              <label class="chk-item" data-roles="arch">
+                <input type="checkbox" data-chk="s11" data-p="p2" />
+                <div class="chk-body">
+                  <div class="chk-top">
+                    <div class="chk-title-wrap"><span class="step-num">SCHRITT 11</span><span class="chk-title">Small House für Hauptwäscher bauen (Lv.2 Desk = 50 Mio. $)</span></div>
+                    <div class="chk-tags"><span class="who-tag" data-who="arch+2">Architekt + 2 Spieler</span><span class="prio-tag p-crit">Tag 1 Abend</span></div>
+                  </div>
+                  <div class="chk-desc"><span class="role-mention" data-role-ref="arch" data-fallback="Architekt">Architekt</span> und die 2 aktivsten Farmer upgraden auf das <strong>Small House</strong> (Freischalten 200k $ / Kauf <strong>600.000 $</strong>). Der Desk wächst von 5M auf <strong>50 Mio. $ Kapazität</strong> mit 3 Counter-Slots (Epic +60&nbsp;%, später Leg +90&nbsp;%) und Basis-Defense 15 (max. 150).</div>
+                </div>
+              </label>
+
+              <label class="chk-item" data-roles="arch,all">
+                <input type="checkbox" data-chk="s12" data-p="p2" />
+                <div class="chk-body">
+                  <div class="chk-top">
+                    <div class="chk-title-wrap"><span class="step-num">SCHRITT 12</span><span class="chk-title">Gesamten Clan nach Rivertown (Tier 2) umziehen</span></div>
+                    <div class="chk-tags"><span class="who-tag" data-who="arch->all">Architekt → Alle 6–8</span><span class="prio-tag p-crit">Tag 2 Früh</span></div>
+                  </div>
+                  <div class="chk-desc"><span class="role-mention" data-role-ref="arch" data-fallback="Architekt">Architekt</span> kauft eine T2-Siedlung in <strong>Rivertown</strong> (Freischalten 500k $ / Kauf <strong>2,0 Mio. $</strong>). Alle 6–8 Spieler ziehen ihre bestehende Base inkl. Inhalt auf T2-Plots um (Freischalten 200k $ / Miete <strong>800.000 $</strong>).</div>
+                  <div class="chk-why">Rivertown schaltet den Tier-2-Laptop frei und kombiniert als einziger T2-Distrikt Reservoir (+50&nbsp;% Chance auf 1–2 Extrabeutel), Laboratory (+20&nbsp;% Lab-Speed) und Bunker (+3 Defense).</div>
+                </div>
+              </label>
+
+              <label class="chk-item" data-roles="arms">
+                <input type="checkbox" data-chk="s13" data-p="p2" />
+                <div class="chk-body">
+                  <div class="chk-top">
+                    <div class="chk-title-wrap"><span class="step-num">SCHRITT 13</span><span class="chk-title">T2-Kampfkits (151,5k $) &amp; Mini Drills für 32 Stadt-Safes</span></div>
+                    <div class="chk-tags"><span class="who-tag" data-who="arms">Waffen-Lead</span><span class="prio-tag p-high">Tag 2</span></div>
+                  </div>
+                  <div class="chk-desc">Am Rivertown-Laptop rüstet <span class="role-mention" data-role-ref="arms" data-fallback="der Waffen-Lead">der Waffen-Lead</span> den Clan aus: <strong>JP-7 Mk1</strong> (Freischalten 160k $ / Kauf <strong>29k $</strong>, 0,80 s TTK), <strong>Assault Armor</strong> (Freischalten 250k $ / Kauf <strong>70k $</strong>), Epic Sports Bag (42 Zellen, Kauf 15k $) und <strong>Mini Drill</strong> (Freischalten 100k $ / Kauf <strong>18k $</strong>). Zusätzlich <strong>Code Tablets</strong> &amp; <strong>USB Hacking Tools</strong> zum Füllen mitnehmen.</div>
+                </div>
+              </label>
+
+              <label class="chk-item" data-roles="cars">
+                <input type="checkbox" data-chk="s14" data-p="p2" />
+                <div class="chk-body">
+                  <div class="chk-top">
+                    <div class="chk-title-wrap"><span class="step-num">SCHRITT 14</span><span class="chk-title">Royal E (BMW · Voll Lila) &amp; Longhorn Titan anschaffen</span></div>
+                    <div class="chk-tags"><span class="who-tag" data-who="cars">Fuhrpark-Lead</span><span class="prio-tag p-high">Tag 2</span></div>
+                  </div>
+                  <div class="chk-desc"><span class="role-mention" data-role-ref="cars" data-fallback="Fuhrpark-Lead">Fuhrpark-Lead</span> besorgt 2× <strong>Royal E / BMW</strong> (Freischalten 200k $ / Kauf <strong>1,0 Mio. $</strong> + 4 Lila-Performance-Teile: Freischalten 490k $ / Kauf <strong>294,5k $</strong> → 100 km/h · DF 11,54 · 4 Sitze) für schnelle Fluchten. Dazu 1–2× <strong>Longhorn Titan</strong> (Kauf <strong>900k $</strong>, 6→8 Fracht, 88→98 km/h, 12,4→14,5 DF — schneller T2-Fracht-SUV als Ersatz für die langsamen Vans mit 76 km/h). Eingebaute Autoteile bleiben bei Tod erhalten.</div>
+                </div>
+              </label>
+
+              <label class="chk-item" data-roles="all,arch,arms">
+                <input type="checkbox" data-chk="s15" data-p="p2" />
+                <div class="chk-body">
+                  <div class="chk-top">
+                    <div class="chk-title-wrap"><span class="step-num">SCHRITT 15</span><span class="chk-title">6v6-Businesses (500k $) &amp; Erster T1-Distrikt (Claim bis 17:00, Kampf 19:00 MEZ)</span></div>
+                    <div class="chk-tags"><span class="who-tag">Ganzer Clan (6–8)</span><span class="prio-tag p-pvp">Tag 2 Abend</span></div>
+                  </div>
+                  <div class="chk-desc">Claimt die vier <strong>6v6-Businesses</strong> (Gas Station, Strip Club, Jewelry East &amp; West: Mindestgebot 100k $ → <strong>500.000 $ Reward</strong>). Für Distrikte gilt: <span class="role-mention" data-role-ref="arch" data-fallback="Architekt">Architekt</span>/Offizier claimt im Fenster <strong>08:00–17:00 MEZ</strong> (200k $ Gebot), Kampf ab <strong>19:00 MEZ</strong>. Wählt einen T1-Distrikt mit direkter Grenze zu Rivertown → bringt allen dauerhaft <strong>+15&nbsp;% Geldwäsche-Speed</strong> und 8&nbsp;% Steuer.</div>
+                </div>
+              </label>
+            </div>
+
+            <div class="phase-side">
+              <div class="side-box tip">
+                <h5>Grow Room in Rivertown ausbauen</h5>
+                <ul>
+                  <li><strong>Fan (+12&nbsp;%) + Water Pump (+14&nbsp;%) + UV Lamp (+24&nbsp;%)</strong> halbieren die Zykluszeit von 60 auf <strong>30 Min</strong>.</li>
+                  <li>Basis-Ertrag (6 Leg Büsche, 30 Min): <strong>288.000 $/h</strong>.</li>
+                  <li>Mit Rivertown-<strong>Reservoir</strong> (+50&nbsp;% Chance auf +1–2 Extrabeutel): effektiv ca. <strong>330k–360k $/h</strong> pro Tisch (vor Notoriety).</li>
+                </ul>
+              </div>
+              <div class="side-box warn">
+                <h5>Barter-Pipeline ab Tag 2 füllen</h5>
+                <ul>
+                  <li>Jeder Spieler führt mindestens 1 Fill-Up-Item mit:</li>
+                  <li><strong>2× USB Hacking Tool (voll)</strong> + <strong>1× Action Cam (voll)</strong> → Bank-Drill.</li>
+                  <li><strong>3× Code Tablet (voll)</strong> → Gallery Glass Cutter.</li>
+                  <li><strong>20× Evidence</strong> → Police Armory ID-Card.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- PHASE 3 -->
+        <article class="phase-card" data-phase="p3">
+          <div class="phase-head">
+            <div class="phase-head-left">
+              <span class="phase-badge pb-3">Phase 3</span>
+              <span class="now-badge">Aktuelle Phase</span>
+              <div class="phase-title">Tag 3–4 · Chemical Labs, Grand Heists &amp; Umzug nach Highlands (T3)</div>
+            </div>
+            <div class="phase-meta">
+              <span class="meta-chip">Ort: <strong>Highlands (T3) + Mansion</strong></span>
+              <span class="meta-chip">Auto: <strong>Longhorn Wild (Dodge)</strong></span>
+              <span class="phase-prog" data-phase-prog="p3">0 / 5</span>
+            </div>
+          </div>
+          <div class="phase-body">
+            <div class="checklist">
+              <label class="chk-item" data-roles="prod,all">
+                <input type="checkbox" data-chk="s16" data-p="p3" />
+                <div class="chk-body">
+                  <div class="chk-top">
+                    <div class="chk-title-wrap"><span class="step-num">SCHRITT 16</span><span class="chk-title">Chemical Laboratories auf allen Plots hochziehen</span></div>
+                    <div class="chk-tags"><span class="who-tag" data-who="prod+all">Eco-Bosse + Alle</span><span class="prio-tag p-eco">Tag 3 Früh</span></div>
+                  </div>
+                  <div class="chk-desc"><span class="role-mention" data-role-ref="prod" data-fallback="Eco-Bosse">Eco-Bosse</span> bauen mit allen das zweite Nebengebäude: <strong>Chemical Laboratory</strong> (Freischalten 160k $ / Bau inkl. Unc Reactor &amp; Freezer <strong>170.000 $</strong>), danach Ausbau auf Epic/Leg Reactor &amp; Freezer. In Rivertown und Highlands laufen Reaktor &amp; Freezer <strong>+20&nbsp;% schneller</strong>.</div>
+                  <ul class="chk-substeps">
+                    <li>1 Kanister Reagenzien (Kauf 20k $) ergibt im Leg Reactor (44,9 Min) <strong>8 Konzentrate</strong> → im Freezer 8 Hard Crystals à 30k–75k $ = <strong>240k–600k $</strong>.</li>
+                    <li>Qualitäts-Module einsetzen: Engine (Kauf 20k $), Thermometer (120k $), Converter (300k $).</li>
+                  </ul>
+                </div>
+              </label>
+
+              <label class="chk-item" data-roles="all,prod,arms">
+                <input type="checkbox" data-chk="s17" data-p="p3" />
+                <div class="chk-body">
+                  <div class="chk-top">
+                    <div class="chk-title-wrap"><span class="step-num">SCHRITT 17</span><span class="chk-title">Erste Grand Heists: Bank Vault (bis 4,35M $) &amp; Art Gallery (550k $)</span></div>
+                    <div class="chk-tags"><span class="who-tag">Alle 6–8 (2 Squads)</span><span class="prio-tag p-crit">Tag 3</span></div>
+                  </div>
+                  <div class="chk-desc"><span class="role-mention" data-role-ref="prod" data-fallback="Eco-Bosse">Eco-Bosse</span> tauschen die gefüllten Barter-Items bei Lenny ein (Drill, Bank ID-Card, Glass Cutter) und ihr fahrt die ersten Grand Heists (Ablauf siehe Abschnitt 05): Squad A (3 Mann) bohrt &amp; trägt Gold/Cash (40–55 Zellen), Squad B (3–5 Mann) sichert Eingänge gegen Cops und hält Fluchtwagen bereit.</div>
+                </div>
+              </label>
+
+              <label class="chk-item" data-roles="arch,all">
+                <input type="checkbox" data-chk="s18" data-p="p3" />
+                <div class="chk-body">
+                  <div class="chk-top">
+                    <div class="chk-title-wrap"><span class="step-num">SCHRITT 18</span><span class="chk-title">Umzug nach Highlands (Tier 3) &amp; Mansion bauen</span></div>
+                    <div class="chk-tags"><span class="who-tag" data-who="arch->all">Architekt → Alle</span><span class="prio-tag p-crit">Tag 3–4</span></div>
+                  </div>
+                  <div class="chk-desc"><span class="role-mention" data-role-ref="arch" data-fallback="Architekt">Architekt</span> kauft eine T3-Siedlung in <strong>Highlands</strong> (Freischalten 2M $ / Kauf <strong>6,0 Mio. $</strong>); alle ziehen auf T3-Plots um (Freischalten 1M $ / Miete <strong>2,0 Mio. $</strong>). Hauptwäscher bauen die <strong>Mansion (Kauf 1,5 Mio. $)</strong>: Lv.3 Desk (100 Mio. $ Kapazität, 6× +30&nbsp;% Counter = +180&nbsp;%), 3 Cargo-Bänke, 3 Respawn-Schränke, Defense 30–240.</div>
+                </div>
+              </label>
+
+              <label class="chk-item" data-roles="arms,cars">
+                <input type="checkbox" data-chk="s19" data-p="p3" />
+                <div class="chk-body">
+                  <div class="chk-top">
+                    <div class="chk-title-wrap"><span class="step-num">SCHRITT 19</span><span class="chk-title">T3-Kampfkit (AP Scalar Mk1) &amp; Longhorn Wild (Dodge) anschaffen</span></div>
+                    <div class="chk-tags"><span class="who-tag" data-who="arms+cars">Waffen + Fuhrpark</span><span class="prio-tag p-high">Tag 4</span></div>
+                  </div>
+                  <div class="chk-desc"><span class="role-mention" data-role-ref="arms" data-fallback="Waffen-Lead">Waffen-Lead</span> kauft am Highlands-Laptop das T3-Kit (<strong>383.780 $ Kauf</strong>: <strong>AP Scalar Mk1</strong> · 0,60 s TTK, <strong>Heavy Body Armor</strong>, Leg Plates &amp; Injectors). <span class="role-mention" data-role-ref="cars" data-fallback="Fuhrpark-Lead">Fuhrpark-Lead</span> holt <strong>Longhorn Wild / Dodge</strong> (Freischalten 500k $ / Kauf <strong>4,5 Mio. $</strong>) + Gold-Tuning (Freischalten 890k $ / Kauf 4 Perf.-Teile <strong>1,11 Mio. $</strong> → 118,6 km/h · DF 14,4). Lenkgetriebe ist wegen Basis-Handling 20 Pflicht.</div>
+                </div>
+              </label>
+
+              <label class="chk-item" data-roles="all">
+                <input type="checkbox" data-chk="s20" data-p="p3" />
+                <div class="chk-body">
+                  <div class="chk-top">
+                    <div class="chk-title-wrap"><span class="step-num">SCHRITT 20</span><span class="chk-title">Grand Hotel Buletti (4 Mio. $) &amp; Police Armory sichern</span></div>
+                    <div class="chk-tags"><span class="who-tag">Alle 6–8</span><span class="prio-tag p-pvp">Tag 4</span></div>
+                  </div>
+                  <div class="chk-desc">Mit einem <strong>Jammer</strong> die Ausstellungs-Buletti im Grand Hotel stehlen (45 s Timer → <strong>4,0 Mio. $</strong> Verkaufswert + Skin <em>Gone in 60 Seconds</em>). Mit 20× Evidence → Armory ID-Card öffnet ein 3er-Squad die <strong>Police Armory</strong> in 3 s (3× Weapon Parts Box = 360k $+).</div>
+                </div>
+              </label>
+            </div>
+
+            <div class="phase-side">
+              <div class="side-box warn">
+                <h5>Auto-Benchmarks gegen Polizei</h5>
+                <ul>
+                  <li><strong>Royal E (BMW) Voll Gold:</strong> 102,9 km/h · DF 12,36 (hängt Guard 101 &amp; Outrider 103 im Antritt ab).</li>
+                  <li><strong>Dodge Voll Lila (Kauf 295k $):</strong> 115,4 km/h · DF 13,2 — bereits schneller als <em>Wild Guard (115 · DF 12,0)</em>.</li>
+                  <li><strong>Dodge Voll Gold (Kauf 1,11M $):</strong> 118,6 km/h · DF 14,4.</li>
+                </ul>
+              </div>
+              <div class="side-box tip">
+                <h5>Vorteil Highlands (T3)</h5>
+                <ul>
+                  <li>Einziger T3-Distrikt auf der Map (Mitte).</li>
+                  <li>Vereint <strong>Lab (+20&nbsp;%)</strong>, <strong>Reservoir (+50&nbsp;%)</strong>, <strong>Black Market (40k Rarity Cargo)</strong>, <strong>Arms (−15&nbsp;%)</strong> und <strong>Bunker (+3)</strong>.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- PHASE 4 -->
+        <article class="phase-card" data-phase="p4">
+          <div class="phase-head">
+            <div class="phase-head-left">
+              <span class="phase-badge pb-4">Phase 4</span>
+              <span class="now-badge">Aktuelle Phase</span>
+              <div class="phase-title">Tag 5–7 · Raid-Defense, Distrikt-Kette, Endgame &amp; Wipe-Liquidation</div>
+            </div>
+            <div class="phase-meta">
+              <span class="meta-chip">Defense: <strong>Fuses + Bunker (bis 240)</strong></span>
+              <span class="meta-chip">Ziel Tag 7: <strong>Maximale Jail Time</strong></span>
+              <span class="phase-prog" data-phase-prog="p4">0 / 4</span>
+            </div>
+          </div>
+          <div class="phase-body">
+            <div class="checklist">
+              <label class="chk-item" data-roles="all,arch">
+                <input type="checkbox" data-chk="s21" data-p="p4" />
+                <div class="chk-body">
+                  <div class="chk-top">
+                    <div class="chk-title-wrap"><span class="step-num">SCHRITT 21</span><span class="chk-title">Mansions &amp; Labs mit Epic/Leg Electronic Fuses absichern</span></div>
+                    <div class="chk-tags"><span class="who-tag" data-who="arch+all">Architekt + Alle</span><span class="prio-tag p-crit">Tag 5</span></div>
+                  </div>
+                  <div class="chk-desc"><span class="role-mention" data-role-ref="arch" data-fallback="Architekt">Architekt</span> liefert gegen Decoder-Raids (1/3/5 Punkte, 12 s pro Decoder) <strong>Epic Fuses</strong> (Freischalten 150k $ / Kauf <strong>100k $</strong>, +3) oder <strong>Legendary Fuses</strong> (Freischalten 500k $ / Kauf <strong>250k $</strong>, +5) für alle Slots. Regelmäßig <em>Transfer To My Account</em> klicken — sauberes Bankgeld kann nicht gestohlen werden. Stromkabel prüfen (gekappt = −50&nbsp;% Wäsche, 5 s Reparatur).</div>
+                </div>
+              </label>
+
+              <label class="chk-item" data-roles="all,arch,arms">
+                <input type="checkbox" data-chk="s22" data-p="p4" />
+                <div class="chk-body">
+                  <div class="chk-top">
+                    <div class="chk-title-wrap"><span class="step-num">SCHRITT 22</span><span class="chk-title">Distrikt-Kette über Rivertown (T2) bis Highlands (T3) ausbauen</span></div>
+                    <div class="chk-tags"><span class="who-tag">Clan + Partner</span><span class="prio-tag p-pvp">19:00 MEZ</span></div>
+                  </div>
+                  <div class="chk-desc">Da Distrikt-Claims nur angrenzend funktionieren, arbeitet ihr euch vom T1-Distrikt zu <strong>T2 (+20&nbsp;% Wäsche / 12&nbsp;% Steuer)</strong> und <strong>Highlands (+30&nbsp;% Wäsche / 16&nbsp;% Steuer)</strong> vor. Da Distrikte &amp; Top-Businesses (900k $ Reward) <strong>12v12</strong> sind, für diese Slots bei Bedarf 4 feste Partner-Spieler hinzunehmen.</div>
+                </div>
+              </label>
+
+              <label class="chk-item" data-roles="cars">
+                <input type="checkbox" data-chk="s23" data-p="p4" />
+                <div class="chk-body">
+                  <div class="chk-top">
+                    <div class="chk-title-wrap"><span class="step-num">SCHRITT 23</span><span class="chk-title">Endgame-Flotte: Royal J, Buletti Soltempra &amp; Romanov R8 Heli</span></div>
+                    <div class="chk-tags"><span class="who-tag" data-who="cars">Fuhrpark-Lead</span><span class="prio-tag p-high">Tag 5–6</span></div>
+                  </div>
+                  <div class="chk-desc"><span class="role-mention" data-role-ref="cars" data-fallback="Fuhrpark-Lead">Fuhrpark-Lead</span> schaltet <strong>Royal J</strong> (Freischalten 500k $ / Kauf 4M $, 15 Reihen / 8 Fracht), <strong>Buletti Soltempra</strong> (Freischalten 2M $ / Kauf 10M $, 128,7 km/h Gold) und <strong>Romanov R8 Heli</strong> (Freischalten 2M $ / Kauf 10M $ + <strong>Helipad</strong>: Freischalten 200k $ / Bau <strong>500k $</strong>, 4 Sitze, 16 Landeplätze in Looty Bay) frei.</div>
+                </div>
+              </label>
+
+              <label class="chk-item" data-roles="all">
+                <input type="checkbox" data-chk="s24" data-p="p4" />
+                <div class="chk-body">
+                  <div class="chk-top">
+                    <div class="chk-title-wrap"><span class="step-num">SCHRITT 24</span><span class="chk-title">Tag 7 (letzte 12 Std.): Alles liquidieren &amp; durchwaschen</span></div>
+                    <div class="chk-tags"><span class="who-tag">Alle 6–8</span><span class="prio-tag p-crit">Wipe-Finale</span></div>
+                  </div>
+                  <div class="chk-desc">7 Tage nach Server-Start konfisziert der <em>Federal Raid</em> alle Assets und wandelt sie in <strong>permanente Jail Time</strong> um (bleibt über Wipes für Skins &amp; Unlocks erhalten). Letzte Kristalle, Collections &amp; Safes rechtzeitig verkaufen, Geld gebündelt durch die <strong>Lv.3 Mansion-Desks</strong> jagen und fehlende Grand-Heist-Achievements abschließen.</div>
+                </div>
+              </label>
+            </div>
+
+            <div class="phase-side">
+              <div class="side-box tip">
+                <h5>Was nach dem Wipe bleibt</h5>
+                <ul>
+                  <li><strong>Jail Time</strong> (aus konfiszierten Assets) &amp; B-Coins.</li>
+                  <li><strong>Achievements / Skins:</strong> <em>Gold Digger</em> (Bank), <em>Gone in 60 Seconds</em> (Hotel), <em>Disarmed &amp; Dangerous</em> (Armory), <em>Hands Off</em> (Gallery).</li>
+                </ul>
+              </div>
+              <div class="side-box warn">
+                <h5>Was zurückgesetzt wird</h5>
+                <ul>
+                  <li>Basen, Fahrzeuge, Bargeld &amp; Bankgeld, Items, Shipments und Distrikte.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- SECTION 02: ROLES & SHIPMENT REFERENCE -->
+    <section id="rollen">
+      <div class="sec-head">
+        <h3><span class="sec-num">02</span> Rollenverteilung &amp; Shipment-Reihenfolge (Freischalten vs. Kauf)</h3>
+        <span class="sec-sub">Spielernamen eintragen · Zwei Preis-Spalten trennen Forschung (Lenny) und Listenpreis (Laptop)</span>
+      </div>
+
+      <div class="roles-grid">
+        <div class="role-card rc-arch">
+          <div class="role-top">
+            <div class="role-title">1. Architekt &amp; Bank</div>
+            <span class="role-count">1 Spieler</span>
+          </div>
+          <input class="role-input" data-role-id="role-arch" placeholder="Spielername eintragen…" />
+          <ul class="role-list">
+            <li>Gründet Clan (<strong>5k $</strong>) und kauft alle <strong>Settlement Titles</strong> (T1 → T2 → T3).</li>
+            <li>Kassiert <strong>5&nbsp;% Siedlungssteuer</strong> + Owner-Bonus (25k–420k $) für die Clankasse.</li>
+            <li>Baut als Erster Small House &amp; Mansion als Hauptwäscher.</li>
+            <li>Startet Business- und Distrikt-Claims.</li>
+          </ul>
+          <div class="role-save">Tree: Siedlungen · Häuser · Fuses</div>
+        </div>
+
+        <div class="role-card rc-arms">
+          <div class="role-top">
+            <div class="role-title">2. Waffen &amp; Gear</div>
+            <span class="role-count">1–2 Spieler</span>
+          </div>
+          <input class="role-input" data-role-id="role-arms" placeholder="Spielername(n) eintragen…" />
+          <ul class="role-list">
+            <li>Rusht <strong>KL-545 → JP-7 → AP Scalar</strong> (schnellste TTK pro Tier).</li>
+            <li>Schaltet Rüstungen (Med → Assault → Heavy), Taschen &amp; <strong>Mini Drill</strong> frei.</li>
+            <li>Versorgt alle 6–8 Spieler zum 1× Laptop-Preis.</li>
+            <li>Koordiniert 3v3- und 6v6-Fights.</li>
+          </ul>
+          <div class="role-save">Tree: Waffen · Armor · Mini Drill</div>
+        </div>
+
+        <div class="role-card rc-cars">
+          <div class="role-top">
+            <div class="role-title">3. Fuhrpark &amp; Tuning</div>
+            <span class="role-count">1–2 Spieler</span>
+          </div>
+          <input class="role-input" data-role-id="role-cars" placeholder="Spielername(n) eintragen…" />
+          <ul class="role-list">
+            <li><strong>Cargo:</strong> Longhorn Van → Longhorn Titan → Royal J.</li>
+            <li><strong>Speed:</strong> Tensa (nur Unlock) → Royal E (BMW) → Longhorn Wild (Dodge) → Buletti / Heli.</li>
+            <li>Schaltet Lila- &amp; Gold-Tuning frei (bleibt bei Tod im Auto).</li>
+          </ul>
+          <div class="role-save">Tree: Autos · Garagen · Tuning</div>
+        </div>
+
+        <div class="role-card rc-prod">
+          <div class="role-top">
+            <div class="role-title">4. Eco, Labs &amp; Barter</div>
+            <span class="role-count">2–3 Spieler</span>
+          </div>
+          <input class="role-input" data-role-id="role-prod" placeholder="Spielername(n) eintragen…" />
+          <ul class="role-list">
+            <li>Schalten Grow Rooms, Chemical Labs, Contraband-Bänke &amp; Banknote Counter frei.</li>
+            <li>Steuern Fill-Up-Items (Action Cam, USB, Code Tablet, Deposit Keys) für Grand Heists.</li>
+            <li>Packen Special (150k $) &amp; Unique (500k $) Collections.</li>
+          </ul>
+          <div class="role-save">Tree: Labs · Grow · Counter · Barter</div>
+        </div>
+      </div>
+
+      <!-- Shipment Order Tabs with explicit Unlock vs Buy columns -->
+      <div class="ship-box">
+        <div class="ship-tabs" role="tablist">
+          <button class="ship-tab active" data-ship-tab="arch" data-tab-base="Tree: Architekt" type="button">Tree: Architekt</button>
+          <button class="ship-tab" data-ship-tab="arms" data-tab-base="Tree: Waffen &amp; Gear" type="button">Tree: Waffen &amp; Gear</button>
+          <button class="ship-tab" data-ship-tab="cars" data-tab-base="Tree: Fuhrpark" type="button">Tree: Fuhrpark</button>
+          <button class="ship-tab" data-ship-tab="prod" data-tab-base="Tree: Eco &amp; Labs" type="button">Tree: Eco &amp; Labs</button>
+        </div>
+        <div class="ship-content">
+          <div class="ship-legend">
+            <span class="ship-u">Lila = Freischalten (Lenny-Shipment)</span> · <span class="ship-b">Gold = Kauf / Bau (Base-Laptop)</span>
+          </div>
+
+          <!-- Architekt -->
+          <div class="ship-pane active" data-ship-pane="arch">
+            <div class="ship-chain">
+              <div class="ship-tier">
+                <h5 class="c-green">Tier 1 (Std. 0–4)</h5>
+                <table class="ship-table">
+                  <thead><tr><th>Item</th><th>Freischalten</th><th>Kauf</th></tr></thead>
+                  <tbody>
+                    <tr><td><strong>Settlement Title (T1)</strong></td><td class="ship-u">100k $</td><td class="ship-b">200k $</td></tr>
+                    <tr><td><strong>Land Plot Title (T1)</strong> (alle!)</td><td class="ship-u">50k $</td><td class="ship-b">100k $</td></tr>
+                    <tr><td>Trailer (Basis)</td><td class="ship-u">0 $</td><td class="ship-b">10k $</td></tr>
+                    <tr><td>First Aid / Cargo / Coll. Table</td><td class="ship-u">je 5k $</td><td class="ship-b">~5k $</td></tr>
+                    <tr><td>Banknote Counter (Unc +15 %)</td><td class="ship-u">10k $</td><td class="ship-b">Laptop</td></tr>
+                    <tr><td>Electronic Fuse (Unc +1)</td><td class="ship-u">10k $</td><td class="ship-b">20k $</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="ship-tier">
+                <h5 class="c-purple">Tier 2 (Tag 1–2)</h5>
+                <table class="ship-table">
+                  <thead><tr><th>Item</th><th>Freischalten</th><th>Kauf</th></tr></thead>
+                  <tbody>
+                    <tr><td><strong>Small House</strong> (Lv.2 Desk)</td><td class="ship-u">200k $</td><td class="ship-b">600k $</td></tr>
+                    <tr><td><strong>Settlement Title (T2)</strong></td><td class="ship-u">500k $</td><td class="ship-b">2,0M $</td></tr>
+                    <tr><td><strong>Land Plot Title (T2)</strong> (alle!)</td><td class="ship-u">200k $</td><td class="ship-b">800k $</td></tr>
+                    <tr><td>Banknote Counter (Epic +20 %)</td><td class="ship-u">50k $</td><td class="ship-b">Laptop</td></tr>
+                    <tr><td>Electronic Fuse (Epic +3)</td><td class="ship-u">150k $</td><td class="ship-b">100k $</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="ship-tier">
+                <h5 class="c-gold">Tier 3 (Tag 3–5)</h5>
+                <table class="ship-table">
+                  <thead><tr><th>Item</th><th>Freischalten</th><th>Kauf</th></tr></thead>
+                  <tbody>
+                    <tr><td><strong>Settlement Title (T3)</strong></td><td class="ship-u">2,0M $</td><td class="ship-b">6,0M $</td></tr>
+                    <tr><td><strong>Land Plot Title (T3)</strong> (alle!)</td><td class="ship-u">1,0M $</td><td class="ship-b">2,0M $</td></tr>
+                    <tr><td><strong>Mansion</strong> (Lv.3 Desk)</td><td class="ship-u">T3 Tree</td><td class="ship-b">1,5M $</td></tr>
+                    <tr><td>Banknote Counter (Leg +30 %)</td><td class="ship-u">150k $</td><td class="ship-b">Laptop</td></tr>
+                    <tr><td>Electronic Fuse (Leg +5)</td><td class="ship-u">500k $</td><td class="ship-b">250k $</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- Waffen -->
+          <div class="ship-pane" data-ship-pane="arms">
+            <div class="ship-chain">
+              <div class="ship-tier">
+                <h5 class="c-green">Tier 1 (Std. 0–4)</h5>
+                <table class="ship-table">
+                  <thead><tr><th>Item</th><th>Freischalten</th><th>Kauf</th></tr></thead>
+                  <tbody>
+                    <tr><td>Lockpick (20× Stack)</td><td class="ship-u">5k $</td><td class="ship-b">1,98k $</td></tr>
+                    <tr><td>Sports Bag (Unc · 30 Z.)</td><td class="ship-u">5k $</td><td class="ship-b">5k $</td></tr>
+                    <tr><td>Light → <strong>Medium Armor</strong></td><td class="ship-u">5k + 15k $</td><td class="ship-b">15k $</td></tr>
+                    <tr><td>Steel Plate + Painkillers (5×)</td><td class="ship-u">5k + 10k $</td><td class="ship-b">7,5k $</td></tr>
+                    <tr><td><strong>KL-545 Mk1</strong> (0,90 s TTK)</td><td class="ship-u">25k $</td><td class="ship-b">6k $</td></tr>
+                    <tr><td>MC-10 Mk1 (Vorstufe JP-7)</td><td class="ship-u">15k $</td><td class="ship-b">—</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="ship-tier">
+                <h5 class="c-purple">Tier 2 (Tag 1–2)</h5>
+                <table class="ship-table">
+                  <thead><tr><th>Item</th><th>Freischalten</th><th>Kauf</th></tr></thead>
+                  <tbody>
+                    <tr><td><strong>Mini Drill</strong> (32 Safes)</td><td class="ship-u">100k $</td><td class="ship-b">18k $</td></tr>
+                    <tr><td><strong>JP-7 Mk1</strong> (0,80 s TTK)</td><td class="ship-u">160k $</td><td class="ship-b">29k $</td></tr>
+                    <tr><td><strong>Assault Body Armor</strong> (75)</td><td class="ship-u">250k $</td><td class="ship-b">70k $</td></tr>
+                    <tr><td>Sports Bag (Epic · 42 Z.)</td><td class="ship-u">35k $</td><td class="ship-b">15k $</td></tr>
+                    <tr><td>Epic Meds + Pouch</td><td class="ship-u">T2 Tree</td><td class="ship-b">10,7k $</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="ship-tier">
+                <h5 class="c-gold">Tier 3 (Tag 3–5)</h5>
+                <table class="ship-table">
+                  <thead><tr><th>Item</th><th>Freischalten</th><th>Kauf</th></tr></thead>
+                  <tbody>
+                    <tr><td><strong>AP Scalar Mk1</strong> (0,60 s #1)</td><td class="ship-u">400k $</td><td class="ship-b">115k $</td></tr>
+                    <tr><td><strong>Heavy Body Armor</strong> (100)</td><td class="ship-u">500k $</td><td class="ship-b">140k $</td></tr>
+                    <tr><td>Sports Bag (Leg · 54 Z.)</td><td class="ship-u">150k $</td><td class="ship-b">40k $</td></tr>
+                    <tr><td>Leg Plates (5×) + Injectors (5×)</td><td class="ship-u">T3 Tree</td><td class="ship-b">55k $</td></tr>
+                    <tr><td>AP Scalar Mk2 / Mk3 (optional)</td><td class="ship-u">800k / 1,6M</td><td class="ship-b">Endgame</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- Fuhrpark -->
+          <div class="ship-pane" data-ship-pane="cars">
+            <div class="ship-chain">
+              <div class="ship-tier">
+                <h5 class="c-green">Tier 1 (Std. 1–4)</h5>
+                <table class="ship-table">
+                  <thead><tr><th>Item</th><th>Freischalten</th><th>Kauf</th></tr></thead>
+                  <tbody>
+                    <tr><td>Car Lift → Car Garage</td><td class="ship-u">5k + 10k $</td><td class="ship-b">25k $</td></tr>
+                    <tr><td><strong>Longhorn Van</strong> (6→12 Fr.)</td><td class="ship-u">50k $</td><td class="ship-b">180k $</td></tr>
+                    <tr><td>Fukurou Tensa (nur Vorstufe)</td><td class="ship-u">50k $</td><td class="ship-b">—</td></tr>
+                    <tr><td>ECU (Unc) + Trunk Bags (Unc)</td><td class="ship-u">30k + 20k $</td><td class="ship-b">15,2k $</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="ship-tier">
+                <h5 class="c-purple">Tier 2 (Tag 1–2)</h5>
+                <table class="ship-table">
+                  <thead><tr><th>Item</th><th>Freischalten</th><th>Kauf</th></tr></thead>
+                  <tbody>
+                    <tr><td>Large Car Garage (2 Autos)</td><td class="ship-u">40k $</td><td class="ship-b">70k $</td></tr>
+                    <tr><td><strong>Royal E (BMW)</strong> (4 Sitze)</td><td class="ship-u">200k $</td><td class="ship-b">1,0M $</td></tr>
+                    <tr><td><strong>Longhorn Titan</strong> (SUV)</td><td class="ship-u">200k $</td><td class="ship-b">900k $</td></tr>
+                    <tr><td>4× Lila Perf.-Tuning gesamt</td><td class="ship-u">490k $</td><td class="ship-b">294,5k $</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="ship-tier">
+                <h5 class="c-gold">Tier 3 (Tag 3–6)</h5>
+                <table class="ship-table">
+                  <thead><tr><th>Item</th><th>Freischalten</th><th>Kauf</th></tr></thead>
+                  <tbody>
+                    <tr><td><strong>Longhorn Wild (Dodge)</strong></td><td class="ship-u">500k $</td><td class="ship-b">4,5M $</td></tr>
+                    <tr><td>4× Gold Perf.-Tuning gesamt</td><td class="ship-u">890k $</td><td class="ship-b">1,11M $</td></tr>
+                    <tr><td><strong>Royal J</strong> (15 R. / 8 Fracht)</td><td class="ship-u">500k $</td><td class="ship-b">4,0M $</td></tr>
+                    <tr><td>Helipad + Romanov R8 / Buletti</td><td class="ship-u">200k + 2M</td><td class="ship-b">500k + 10M</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- Eco / Labs -->
+          <div class="ship-pane" data-ship-pane="prod">
+            <div class="ship-chain">
+              <div class="ship-tier">
+                <h5 class="c-green">Tier 1 (Std. 1–6)</h5>
+                <table class="ship-table">
+                  <thead><tr><th>Item</th><th>Freischalten</th><th>Kauf</th></tr></thead>
+                  <tbody>
+                    <tr><td>Action Camera (Unc · voll 50k)</td><td class="ship-u">5k $</td><td class="ship-b">Laptop</td></tr>
+                    <tr><td>Contraband Bench + Printer Unc</td><td class="ship-u">20k + 15k $</td><td class="ship-b">20k + 30k $</td></tr>
+                    <tr><td><strong>Grow Room + Grow Table</strong></td><td class="ship-u">150k + 30k $</td><td class="ship-b">140k $ Bau</td></tr>
+                    <tr><td>Fan (+12 % Grow Speed)</td><td class="ship-u">100k $</td><td class="ship-b">25k $</td></tr>
+                    <tr><td><strong>Chemical Lab</strong> + Unc Set</td><td class="ship-u">160k + 45k $</td><td class="ship-b">170k $ Bau</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="ship-tier">
+                <h5 class="c-purple">Tier 2 (Tag 1–2)</h5>
+                <table class="ship-table">
+                  <thead><tr><th>Item</th><th>Freischalten</th><th>Kauf</th></tr></thead>
+                  <tbody>
+                    <tr><td>Code Tablet → <strong>USB Tool</strong></td><td class="ship-u">25k + 50k $</td><td class="ship-b">50k $ (USB)</td></tr>
+                    <tr><td>Action Cam (Epic · voll 100k)</td><td class="ship-u">35k $</td><td class="ship-b">30k $</td></tr>
+                    <tr><td>Reactor + Freezer (Epic)</td><td class="ship-u">150k + 30k $</td><td class="ship-b">300k + 90k $</td></tr>
+                    <tr><td>Thermometer + Evaporator</td><td class="ship-u">50k + 40k $</td><td class="ship-b">120k + 100k $</td></tr>
+                    <tr><td>Water Pump (+14 %) + Tool Box</td><td class="ship-u">200k + 150k</td><td class="ship-b">70k + 200k $</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="ship-tier">
+                <h5 class="c-gold">Tier 3 (Tag 3–5)</h5>
+                <table class="ship-table">
+                  <thead><tr><th>Item</th><th>Freischalten</th><th>Kauf</th></tr></thead>
+                  <tbody>
+                    <tr><td><strong>Deposit Box Keys</strong> (Goldraum)</td><td class="ship-u">100k $</td><td class="ship-b">Laptop</td></tr>
+                    <tr><td>Action Cam (Leg · voll 200k)</td><td class="ship-u">80k $</td><td class="ship-b">50k $</td></tr>
+                    <tr><td>Reactor + Freezer (Leg)</td><td class="ship-u">350k + 100k</td><td class="ship-b">700k + 250k</td></tr>
+                    <tr><td>Converter + Refrigerant</td><td class="ship-u">150k + 100k</td><td class="ship-b">300k + 250k</td></tr>
+                    <tr><td>UV Lamp (+24 %) + Printer Leg</td><td class="ship-u">500k + 75k $</td><td class="ship-b">250k + 150k</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 03: DISTRICTS -->
+    <section id="distrikte">
+      <div class="sec-head">
+        <h3><span class="sec-num">03</span> Distrikt-Strategie (alle 10 Distrikte)</h3>
+        <span class="sec-sub">Base kann jederzeit inkl. Inhalt umgezogen werden · 1 Spieler kann bis zu 5 Siedlungen besitzen</span>
+      </div>
+
+      <div class="panel">
+        <h4>Spezialgebäude &amp; Umzugsroute <span>Markiert = Eure 3 Ziel-Stationen</span></h4>
+        <div class="table-scroll">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Distrikt</th>
+                <th>Tier</th>
+                <th>Sale-Bonus</th>
+                <th>Spezialgebäude (Effekt)</th>
+                <th>Plot / Siedlung (Kauf)</th>
+                <th>Empfehlung</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="hl-row">
+                <td><strong class="c-green">★ Dustbowl</strong></td>
+                <td class="mono">Tier 1</td>
+                <td class="mono">+10&nbsp;%</td>
+                <td><strong>Arms (−15&nbsp;% Waffen)</strong> · <strong>Gear (−10&nbsp;% Gear)</strong> · <strong>Bunker (+3 Def)</strong></td>
+                <td class="mono">100k / 200k $</td>
+                <td><strong class="c-green">Start-Distrikt (Tag 1)</strong></td>
+              </tr>
+              <tr>
+                <td><strong>Cascadas</strong></td>
+                <td class="mono">Tier 1</td>
+                <td class="mono">+10&nbsp;%</td>
+                <td>Arms (−15&nbsp;%) · Gear (−10&nbsp;%)</td>
+                <td class="mono">100k / 200k $</td>
+                <td>Gute Alternative zu Dustbowl</td>
+              </tr>
+              <tr>
+                <td><strong>Fairfield / Loneford</strong></td>
+                <td class="mono">Tier 1</td>
+                <td class="mono">+10&nbsp;%</td>
+                <td>Gear (−10&nbsp;%) · Bunker (+3 Def)</td>
+                <td class="mono">100k / 200k $</td>
+                <td>Ohne Waffenrabatt</td>
+              </tr>
+              <tr>
+                <td><strong>Rustvale / Redstone</strong></td>
+                <td class="mono">Tier 1</td>
+                <td class="mono">+10&nbsp;%</td>
+                <td>Nur Arms (−15&nbsp;%)</td>
+                <td class="mono">100k / 200k $</td>
+                <td>Schwächste T1-Option</td>
+              </tr>
+              <tr class="hl-row">
+                <td><strong class="c-green">★ Rivertown</strong></td>
+                <td class="mono">Tier 2</td>
+                <td class="mono">+20&nbsp;%</td>
+                <td><strong>Reservoir (+50&nbsp;% Extra-Ernte)</strong> · <strong>Lab (+20&nbsp;% Speed)</strong> · <strong>Bunker (+3)</strong></td>
+                <td class="mono">800k / 2,0M $</td>
+                <td><strong class="c-green">T2 Pflicht-Umzug (Tag 2)</strong></td>
+              </tr>
+              <tr>
+                <td><strong>El Peso</strong></td>
+                <td class="mono">Tier 2</td>
+                <td class="mono">+20&nbsp;%</td>
+                <td>Arms (−15&nbsp;%) · Lab (+20&nbsp;%) · Abandoned Checkpoint</td>
+                <td class="mono">800k / 2,0M $</td>
+                <td>Gut für Labs, kein Reservoir</td>
+              </tr>
+              <tr>
+                <td><strong>Fallrock</strong></td>
+                <td class="mono">Tier 2</td>
+                <td class="mono">+20&nbsp;%</td>
+                <td>Arms · Gear · Bunker · Abandoned Checkpoint</td>
+                <td class="mono">800k / 2,0M $</td>
+                <td>Kein Produktions-Bonus</td>
+              </tr>
+              <tr class="hl-gold">
+                <td><strong class="c-gold">★★ Highlands</strong></td>
+                <td class="mono">Tier 3</td>
+                <td class="mono">+30&nbsp;%</td>
+                <td><strong>Lab (+20&nbsp;%)</strong> · <strong>Reservoir (+50&nbsp;%)</strong> · <strong>Black Market (40k Cargo)</strong> · <strong>Arms</strong> · <strong>Bunker</strong></td>
+                <td class="mono">2,0M / 6,0M $</td>
+                <td><strong class="c-gold">Endgame-Ziel (Tag 3–4)</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 04: LAUNDERING CALCULATOR & PRODUCTION ROI -->
+    <section id="wirtschaft">
+      <div class="sec-head">
+        <h3><span class="sec-num">04</span> Geldwäsche-Rechner &amp; Produktions-ROI</h3>
+        <span class="sec-sub">Client-Formel: 450 $ / 30 s × (100 % + Counter + Distrikte + Volumen + VIP)</span>
+      </div>
+
+      <div class="two-col">
+        <div class="panel">
+          <h4>Clan Geldwäsche-Rechner <span>inkl. abnehmendem Volumen-Bonus</span></h4>
+          <div class="calc-grid">
+            <div class="calc-field">
+              <label for="c-cash">Schmutzgeld ($)</label>
+              <input id="c-cash" type="number" min="10000" step="100000" value="5000000" />
+            </div>
+            <div class="calc-field">
+              <label for="c-desk">Desk-Stufe</label>
+              <select id="c-desk">
+                <option value="1">Lv.1 Trailer (5M / 1×)</option>
+                <option value="2">Lv.2 House (50M / 3×)</option>
+                <option value="3" selected>Lv.3 Mansion (100M / 6×)</option>
+              </select>
+            </div>
+            <div class="calc-field">
+              <label for="c-cnt">Counter (alle Slots)</label>
+              <select id="c-cnt">
+                <option value="0">Keine (+0 %)</option>
+                <option value="15">+15 % Unc</option>
+                <option value="20">+20 % Epic</option>
+                <option value="30" selected>+30 % Leg</option>
+              </select>
+            </div>
+            <div class="calc-field">
+              <label for="c-d1">T1-Distrikte (+15 %)</label>
+              <input id="c-d1" type="number" min="0" max="6" value="1" />
+            </div>
+            <div class="calc-field">
+              <label for="c-d2">T2-Distrikte (+20 %)</label>
+              <input id="c-d2" type="number" min="0" max="3" value="1" />
+            </div>
+            <div class="calc-field">
+              <label for="c-d3">Highlands T3 (+30 %)</label>
+              <select id="c-d3">
+                <option value="0">Nein (+0 %)</option>
+                <option value="1" selected>Ja (+30 %)</option>
+              </select>
+            </div>
+          </div>
+
+          <div style="display:flex;flex-wrap:wrap;gap:12px 16px;align-items:center;">
+            <label class="calc-check"><input id="c-vip" type="checkbox" /> VIP (+50&nbsp;%)</label>
+            <label class="calc-check"><input id="c-cut" type="checkbox" /> Kabel gekappt (−50&nbsp;%)</label>
+            <div style="margin-left:auto;display:flex;align-items:center;gap:6px;font-size:12px;color:var(--text-sec);">
+              <span>Clan-Desks parallel:</span>
+              <input id="c-desks" type="number" min="1" max="8" value="6" style="width:52px;background:var(--bg-canvas);border:1px solid var(--border-strong);border-radius:4px;color:var(--text);font-family:var(--font-mono);padding:3px 6px;" />
+            </div>
+          </div>
+
+          <div class="calc-out">
+            <div>
+              <div class="calc-stat-lbl">Start-Multiplikator</div>
+              <div class="calc-stat-val c-gold" id="out-mult">—</div>
+              <div class="calc-stat-sub" id="out-breakdown">—</div>
+            </div>
+            <div>
+              <div class="calc-stat-lbl">Start-Rate / Eff. Dauer</div>
+              <div class="calc-stat-val" id="out-rate">—</div>
+              <div class="calc-stat-sub" id="out-time">—</div>
+            </div>
+            <div>
+              <div class="calc-stat-lbl">Clan-Durchsatz (Start)</div>
+              <div class="calc-stat-val c-purple" id="out-clan">—</div>
+              <div class="calc-stat-sub" id="out-clan-sub">—</div>
+            </div>
+          </div>
+
+          <div style="font-size:11.5px;color:var(--text-muted);">
+            Volumen-Stufen: 250k (+15&nbsp;%) · 500k (+25&nbsp;%) · 1M (+35&nbsp;%) · 2,5M (+50&nbsp;%) · 5M (+70&nbsp;%) · 10M (+100&nbsp;%) · 25M (+150&nbsp;%) · 50M (+200&nbsp;%). Die Gesamtdauer simuliert das schrittweise Absinken beim Entleeren.
+          </div>
+        </div>
+
+        <div class="panel">
+          <h4>Produktions- &amp; Einkommens-Vergleich <span>Basiswerte vor Notoriety</span></h4>
+          <div class="table-scroll">
+            <table class="data-table">
+              <thead>
+                <tr><th>Methode</th><th>Einsatz (Kauf)</th><th>Ertrag / Zyklus</th><th>Zyklus &amp; Distrikt-Bonus</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Chemical Lab (Leg)</strong></td>
+                  <td class="mono">20k $ Kanister</td>
+                  <td class="mono c-green">240k–600k $</td>
+                  <td>45 Min Reaktor + 60 Min Freeze (+20&nbsp;% schneller in Rivertown/Highlands)</td>
+                </tr>
+                <tr>
+                  <td><strong>Grow Room (6× Leg)</strong></td>
+                  <td class="mono">140k $ + Büsche</td>
+                  <td class="mono c-green">144k–288k $/h</td>
+                  <td>60 Min (30 Min mit UV/Pumpe/Fan); mit Reservoir (+50&nbsp;% Beutel) ~330k–360k $/h</td>
+                </tr>
+                <tr>
+                  <td><strong>Contraband Bench</strong></td>
+                  <td class="mono">5k–10k $ Cargo</td>
+                  <td class="mono c-green">+25k–35k $ / Stk</td>
+                  <td>30 Min (18 Min maxed · bis 3 Slots); 40k $ in Highlands</td>
+                </tr>
+                <tr>
+                  <td><strong>Cargo Sheet (Leg)</strong></td>
+                  <td class="mono">60k $</td>
+                  <td class="mono c-gold">300k $ (+240k Net)</td>
+                  <td>36 Cargo-Abgaben beim Schmuggler</td>
+                </tr>
+                <tr>
+                  <td><strong>Action Cam (Unc/Epic/Leg)</strong></td>
+                  <td class="mono">bis 50k $</td>
+                  <td class="mono c-gold">50k / 100k / 200k $</td>
+                  <td>Leg: +150k $ Gewinn — oder besser im Barter für den Bank-Drill</td>
+                </tr>
+                <tr>
+                  <td><strong>USB Hacking Tool (Leg)</strong></td>
+                  <td class="mono">50k $</td>
+                  <td class="mono c-gold">200k $ (+150k Net)</td>
+                  <td>5 PC-Hacks — 2× voll werden für den Bank-Drill gebraucht</td>
+                </tr>
+                <tr>
+                  <td><strong>Collections (Spec / Uniq)</strong></td>
+                  <td class="mono">Loot-Beifang</td>
+                  <td class="mono c-purple">150k / 500k $</td>
+                  <td>Zentral im Clan sammeln und per Loot-Scanner prüfen</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 05: GRAND HEISTS -->
+    <section id="heists">
+      <div class="sec-head">
+        <h3><span class="sec-num">05</span> Grand Heists — Ablauf für 6–8 Spieler</h3>
+        <span class="sec-sub">Alle 4 Ziele senden eine stadtweite Warnung · Barter-Rezepte bei Lenny’s Motel</span>
+      </div>
+
+      <div class="heist-grid">
+        <div class="heist-card" style="border-top:3px solid var(--gold)">
+          <div class="heist-head">
+            <div class="heist-name">Looty Bay Bank Vault</div>
+            <div class="heist-pay">3,98M – 4,35M $</div>
+          </div>
+          <div class="heist-kv">
+            <div><strong>Barter Drill:</strong> 1× Action Cam (voll) + 2× USB Hacking Tool (voll) + 50k $</div>
+            <div><strong>Barter Goldraum ID-Card:</strong> 1× Deposit Box Keys (voll)</div>
+            <div><strong>Bedingung:</strong> Erst ab <strong>12+ Spielern</strong> in der Stadt-Lobby · 5 s setzen · 60 s Bohrer · 6 s Tür (Cop-Reset: 4 s)</div>
+          </div>
+          <ol class="heist-steps">
+            <li><strong>Squad A (3 Mann):</strong> Mit Epic/Leg Bags + Drill + ID-Card in den Tresorraum.</li>
+            <li><strong>Squad B (3–5 Mann):</strong> Sichert Haupt- &amp; Seiteneingang gegen Cops; 1 Fahrer bleibt vor dem Ausgang am Fluchtwagen.</li>
+            <li><strong>Looting (40–55 Zellen):</strong> Bis 63 Goldbarren (26 Zellen, je 52k $) + 5 Cash Bags (300k $) + 3 Safes auf mind. 3 Taschen aufteilen.</li>
+          </ol>
+        </div>
+
+        <div class="heist-card" style="border-top:3px solid #ff6b81">
+          <div class="heist-head">
+            <div class="heist-name">Grand Hotel · Buletti</div>
+            <div class="heist-pay">4.000.000 $</div>
+          </div>
+          <div class="heist-kv">
+            <div><strong>Werkzeug:</strong> Jammer (Listenpreis 160k $) · 3 s setzen · <strong>45 s</strong> entsperren · 2 s einsteigen</div>
+            <div><strong>Beute:</strong> Ausstellungs-Buletti Soltempra (Verkauf 4M $, belegt 0 Taschenzellen)</div>
+          </div>
+          <ol class="heist-steps">
+            <li>Fahrer setzt den Jammer am Podest; 3–4 Clan-Mates halten alle Lobby-Zugänge frei (Cops resetten in 3 s).</li>
+            <li>Nach 45 s fährt der Fahrer direkt ab; der Rest deckt kurz verfolgende Polizeiwagen ab und zieht im eigenen BMW/Dodge ab.</li>
+          </ol>
+        </div>
+
+        <div class="heist-card" style="border-top:3px solid var(--purple)">
+          <div class="heist-head">
+            <div class="heist-name">Art Gallery · BIG EGG #53</div>
+            <div class="heist-pay">550.000 $</div>
+          </div>
+          <div class="heist-kv">
+            <div><strong>Barter Glass Cutter:</strong> 3× Code Tablet (voll, aus Safe-Runs)</div>
+            <div><strong>Timer:</strong> 3 s setzen · <strong>25 s</strong> schneiden · 2 s nehmen (13–14 Zellen)</div>
+          </div>
+          <ol class="heist-steps">
+            <li>Mit einem 3er-Squad und schnellem Fluchtwagen (BMW/Dodge) anfahren.</li>
+            <li>2 Spieler halten die Tür für 25 s, 1 Spieler schneidet die Vitrine auf und bringt das Ei direkt zum Hehler (285 m).</li>
+          </ol>
+        </div>
+
+        <div class="heist-card" style="border-top:3px solid var(--blue)">
+          <div class="heist-head">
+            <div class="heist-name">Police Station Armory</div>
+            <div class="heist-pay">360.000 $+ &amp; Gear</div>
+          </div>
+          <div class="heist-kv">
+            <div><strong>Barter Armory ID-Card:</strong> 20× Evidence</div>
+            <div><strong>Timer:</strong> 3 s Öffnen · Beute: 3× Weapon Parts Box (je 120k $ Cargo) + Granaten/Waffenteile (21–24 Zellen)</div>
+          </div>
+          <ol class="heist-steps">
+            <li>Mit einem Auto mit mind. 3 Frachtplätzen (Titan / Royal E) vorfahren.</li>
+            <li>Gitter in 3 s öffnen, die 3 Cargo-Boxen einladen und direkt zum Schmuggler bringen.</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 06: KITS & COMPACT CONFLICT SCHEDULE -->
+    <section id="kits">
+      <div class="sec-head">
+        <h3><span class="sec-num">06</span> Kampf-Kits &amp; Konflikt-Zeiten</h3>
+        <span class="sec-sub">TTK gegen Medium Armor auf 30 m · Zeiten umschaltbar (MEZ / MESZ / UTC)</span>
+      </div>
+
+      <div class="two-col">
+        <div class="panel">
+          <h4>Standard-Kits am Base-Laptop <span>statt 3× Stadtpreis</span></h4>
+          <div class="table-scroll">
+            <table class="data-table">
+              <thead>
+                <tr><th>Tier (Kauf)</th><th>Waffe (30 m TTK)</th><th>Schutz &amp; Meds</th><th>Tasche &amp; Tools</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong class="c-green">Tier 1</strong><br /><span class="mono">38.840 $</span><br /><small>1 Trip Amort.</small></td>
+                  <td><strong>KL-545 Mk1</strong> (6k)<br /><span class="mono">0,90 s</span> · 360 AR</td>
+                  <td>Medium Armor (50)<br />5× Plate + 5× Meds</td>
+                  <td>Sports Bag (30 Z.)<br />20× Lockpick</td>
+                </tr>
+                <tr>
+                  <td><strong class="c-purple">Tier 2</strong><br /><span class="mono">151.480 $</span><br /><small>2 Trips Amort.</small></td>
+                  <td><strong>JP-7 Mk1</strong> (29k)<br /><span class="mono">0,80 s</span> · 360 SMG</td>
+                  <td>Assault Armor (75)<br />5× Plate + 5× Epic</td>
+                  <td>Epic Bag (42 Z.)<br />20× Lockpick + Mini Drill</td>
+                </tr>
+                <tr>
+                  <td><strong class="c-gold">Tier 3</strong><br /><span class="mono">383.780 $</span><br /><small>4 Trips Amort.</small></td>
+                  <td><strong>AP Scalar Mk1</strong> (115k)<br /><span class="mono c-gold">0,60 s (#1)</span> · SMG</td>
+                  <td>Heavy Armor (100)<br />5× Leg Plate + Leg Inj.</td>
+                  <td>Leg Bag (54 Z.)<br />20× Lockpick + Mini Drill</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div style="font-size:12px;color:var(--text-sec);">
+            Bei Tod im Clan-Konflikt verliert ihr alles am Körper. Für 3v3-Businesses reicht T1/T2; T3-Kits für 6v6, Distrikte und Bank Vault aufsparen.
+          </div>
+        </div>
+
+        <div class="panel">
+          <h4>
+            Konflikt-Zeiten (täglich)
+            <div class="tz-switch" role="group" aria-label="Zeitzone">
+              <button class="tz-btn active" data-tz="1" type="button">MEZ (UTC+1)</button>
+              <button class="tz-btn" data-tz="2" type="button">MESZ (UTC+2)</button>
+              <button class="tz-btn" data-tz="0" type="button">UTC</button>
+            </div>
+          </h4>
+
+          <div>
+            <div style="font-size:12px;color:var(--text-sec);margin-bottom:4px;">
+              <strong>Businesses (6× täglich · alle 4 Std. · 3v3 / 6v6 / 12v12):</strong> Claim-Fenster 2,5 h, danach 1 h Pause bis Kampfstart.
+            </div>
+            <div class="conflict-slots" id="biz-slots"></div>
+          </div>
+
+          <div class="table-scroll" style="margin-top:4px;">
+            <table class="data-table compact">
+              <thead>
+                <tr><th>Typ</th><th>Claims offen</th><th>Claims zu</th><th>Kampf-Start</th><th>Format</th></tr>
+              </thead>
+              <tbody id="dist-tbody"></tbody>
+            </table>
+          </div>
+
+          <div style="font-size:11.5px;color:var(--text-muted);">
+            Ablauf (30 Min gesamt): 7 Min Vorbereitung (Party verlassen) → 15 Min Kampf (1.200 Punkte Cap: +2/Tick gehalten, −1 sonst) → 8 Min Abschluss.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 07: MISTAKES -->
+    <section id="fehler">
+      <div class="sec-head">
+        <h3><span class="sec-num">07</span> Die 7 häufigsten Wipe-Fehler</h3>
+        <span class="sec-sub">Typische Zeit- und Geldverluste, die sich direkt vermeiden lassen</span>
+      </div>
+
+      <div class="mistakes-grid">
+        <div class="mistake">
+          <div class="mistake-title">1. Zu viel Geld bei Lenny waschen (50 % Gebühr)</div>
+          <p>Jede Million über Lenny verliert <strong>500.000 $</strong>. Bei Lenny nur die ersten ~300k $ für die Dustbowl-Siedlung waschen — alles Weitere bis zu den eigenen Trailern zurückhalten.</p>
+        </div>
+        <div class="mistake">
+          <div class="mistake-title">2. In Stunde 1 als 3er-Trupp verkaufen (+0 % statt +35 %)</div>
+          <p>Solo startet auf Notoriety 4 (<strong>+35&nbsp;% Hehler / +15&nbsp;% Cargo</strong>), ein 3er-Trupp auf Stufe 1 (+0&nbsp;%). Getrennt starten beschleunigt den Siedlungskauf deutlich.</p>
+        </div>
+        <div class="mistake">
+          <div class="mistake-title">3. Doppelte Forschung über alle 8 Accounts</div>
+          <p>Alle 171 Shipments kosten <strong>36,13 Mio. $</strong> pro Person. Klare 4-Rollen-Teilung lenkt das Geld stattdessen in Grow Rooms, Chemical Labs und Mansions.</p>
+        </div>
+        <div class="mistake">
+          <div class="mistake-title">4. Schmutzgeld gleichmäßig auf 8 Desks verteilen</div>
+          <p>Unter 250k $ gibt es <strong>0&nbsp;% Volumen-Bonus</strong>. Bündelt euer Geld erst auf 1–2 Haupt-Desks (1M +35&nbsp;%, 5M +70&nbsp;%, 10M +100&nbsp;%, 50M +200&nbsp;%).</p>
+        </div>
+        <div class="mistake">
+          <div class="mistake-title">5. In Fallrock statt Rivertown (T2) ausbauen</div>
+          <p>Nur <strong>Rivertown</strong> kombiniert in Tier 2 das Reservoir (+50&nbsp;% Extra-Ernte), das Laboratory (+20&nbsp;% Speed) und den Bunker (+3 Def).</p>
+        </div>
+        <div class="mistake">
+          <div class="mistake-title">6. Ausrüstung im Stadt-Shop kaufen (300 % Preis)</div>
+          <p>Ein T2-Kit kostet am Base-Laptop <strong>151.480 $</strong>, im Stadt-Shop über 400k $ — und Mini Drills gibt es in der Stadt gar nicht.</p>
+        </div>
+        <div class="mistake" style="grid-column:1 / -1;">
+          <div class="mistake-title">7. Fill-Up-Items verkaufen statt für Grand Heists zu tauschen</div>
+          <p>Eine volle <strong>Action Camera Legendary</strong> bringt beim Hehler 200.000 $ — im Barter mit 2× USB Hacking Tool ergibt sie den <strong>Bank Vault Drill</strong> für bis zu 4,35 Mio. $ Beute.</p>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span>Daten &amp; Formeln aus Rob Run (Kefir) Build 4055 (Stand 27.11.2026) · Checkliste, Rollen &amp; Wipe-Start werden lokal gespeichert und per Link geteilt.</span>
+      <span>Begleit-App: <a href="https://synflood0.github.io/robrun-loot-scanner/" target="_blank" rel="noopener">Rob Run Loot-Scanner, Item-Suche &amp; Auto-Tuning →</a></span>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      const STORAGE_CHK = "rr_wipe_step_chk_v2";
+      const STORAGE_ROLES = "rr_wipe_step_roles_v2";
+      const STORAGE_START = "rr_wipe_start_v2";
+
+      const checkboxes = Array.from(document.querySelectorAll('input[type="checkbox"][data-chk]'));
+      const roleInputs = Array.from(document.querySelectorAll('input[data-role-id]'));
+      const progText = document.getElementById("prog-text");
+      const progFill = document.getElementById("prog-fill");
+      const nextStepBtn = document.getElementById("btn-next-step");
+      const wipeStartInput = document.getElementById("wipe-start-input");
+      const wipeLivePill = document.getElementById("wipe-live-pill");
+      const menuBtn = document.getElementById("btn-menu");
+      const mobileDrawer = document.getElementById("mobile-drawer");
+
+      function loadJSON(k) { try { return JSON.parse(localStorage.getItem(k) || "{}"); } catch { return {}; } }
+
+      // Default Wipe Start = most recent 17:00 UTC in local datetime-local format
+      function getDefaultWipeStart() {
+        const now = new Date();
+        const cand = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate(), 17, 0, 0));
+        if (cand.getTime() > now.getTime()) cand.setUTCDate(cand.getUTCDate() - 1);
+        return toLocalInputVal(cand);
+      }
+
+      function toLocalInputVal(d) {
+        const pad = (n) => String(n).padStart(2, "0");
+        return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
+      }
+
+      function updateWipeTimer() {
+        const val = wipeStartInput.value;
+        const start = val ? new Date(val) : null;
+        document.querySelectorAll(".phase-card").forEach((c) => c.classList.remove("is-current-phase"));
+        if (!start || isNaN(start.getTime())) {
+          wipeLivePill.textContent = "Wipe-Start wählen";
+          return;
+        }
+        const now = Date.now();
+        const elapsedH = (now - start.getTime()) / 3600000;
+        const totalH = 7 * 24;
+        const remH = totalH - elapsedH;
+
+        let phaseKey = "p0";
+        let phaseLabel = "Phase 0 (Start)";
+        if (elapsedH < 0) {
+          const untilH = Math.abs(elapsedH);
+          wipeLivePill.textContent = `Start in ${Math.floor(untilH)}h ${Math.round((untilH % 1) * 60)}m`;
+          document.querySelector('.phase-card[data-phase="p0"]')?.classList.add("is-current-phase");
+          return;
+        } else if (elapsedH < 0.75) {
+          phaseKey = "p0"; phaseLabel = "Phase 0";
+        } else if (elapsedH < 6) {
+          phaseKey = "p1"; phaseLabel = "Phase 1";
+        } else if (elapsedH < 48) {
+          phaseKey = "p2"; phaseLabel = "Phase 2";
+        } else if (elapsedH < 96) {
+          phaseKey = "p3"; phaseLabel = "Phase 3";
+        } else {
+          phaseKey = "p4"; phaseLabel = "Phase 4";
+        }
+
+        const dayNum = Math.min(7, Math.floor(elapsedH / 24) + 1);
+        if (remH <= 0) {
+          wipeLivePill.textContent = "Wipe beendet (Tag 7+)";
+        } else {
+          const remD = Math.floor(remH / 24);
+          const remHr = Math.floor(remH % 24);
+          wipeLivePill.textContent = `Tag ${dayNum} / 7 · ${phaseLabel} · noch ${remD}d ${remHr}h`;
+        }
+        document.querySelector(`.phase-card[data-phase="${phaseKey}"]`)?.classList.add("is-current-phase");
+      }
+
+      function updateProgress() {
+        const done = checkboxes.filter((c) => c.checked).length;
+        const total = checkboxes.length;
+        progText.textContent = `${done} / ${total}`;
+        progFill.style.width = `${total ? Math.round((done / total) * 100) : 0}%`;
+
+        checkboxes.forEach((c) => c.closest(".chk-item")?.classList.toggle("done", c.checked));
+
+        document.querySelectorAll("[data-phase-prog]").forEach((el) => {
+          const p = el.dataset.phaseProg;
+          const grp = checkboxes.filter((c) => c.dataset.p === p);
+          el.textContent = `${grp.filter((c) => c.checked).length} / ${grp.length}`;
+        });
+
+        const firstOpenIdx = checkboxes.findIndex((c) => !c.checked);
+        if (firstOpenIdx === -1) {
+          nextStepBtn.textContent = "Alle 24 Schritte erledigt ✓";
+        } else {
+          nextStepBtn.textContent = `Weiter bei Schritt ${firstOpenIdx + 1} →`;
+        }
+      }
+
+      function getRoleMap() {
+        const map = { arch: "", arms: "", cars: "", prod: "" };
+        roleInputs.forEach((inp) => {
+          const shortKey = inp.dataset.roleId.replace("role-", "");
+          if (inp.value.trim()) map[shortKey] = inp.value.trim();
+        });
+        return map;
+      }
+
+      function renderRoleNames() {
+        const r = getRoleMap();
+        const whoTemplates = {
+          "arch":       () => r.arch ? `${r.arch} (Architekt)` : "Architekt",
+          "arms":       () => r.arms ? `${r.arms} (Waffen)` : "Waffen-Lead",
+          "cars":       () => r.cars ? `${r.cars} (Fuhrpark)` : "Fuhrpark-Lead",
+          "prod":       () => r.prod ? `${r.prod} (Eco)` : "Eco-Bosse",
+          "all+arch":   () => r.arch ? `Alle + ${r.arch}` : "Alle + Architekt",
+          "all->arch":  () => r.arch ? `Alle → ${r.arch}` : "Alle → Architekt",
+          "arch->all":  () => r.arch ? `${r.arch} → Alle 6–8` : "Architekt → Alle 6–8",
+          "arch+all":   () => r.arch ? `${r.arch} + Alle` : "Architekt + Alle",
+          "arch+2":     () => r.arch ? `${r.arch} + 2 Spieler` : "Architekt + 2 Spieler",
+          "arms+cars":  () => (r.arms || r.cars) ? `${r.arms || "Waffen"} + ${r.cars || "Fuhrpark"}` : "Waffen + Fuhrpark",
+          "prod+all":   () => r.prod ? `${r.prod} + Alle` : "Eco-Bosse + Alle",
+        };
+
+        document.querySelectorAll(".who-tag[data-who]").forEach((el) => {
+          const key = el.dataset.who;
+          const fn = whoTemplates[key];
+          if (!fn) return;
+          el.textContent = fn();
+          const hasName = (key.includes("arch") && r.arch) || (key.includes("arms") && r.arms) || (key.includes("cars") && r.cars) || (key.includes("prod") && r.prod);
+          el.classList.toggle("named", Boolean(hasName));
+        });
+
+        document.querySelectorAll(".role-mention[data-role-ref]").forEach((el) => {
+          const k = el.dataset.roleRef;
+          const name = r[k];
+          el.textContent = name || el.dataset.fallback || k;
+          el.classList.toggle("named", Boolean(name));
+        });
+
+        document.querySelectorAll(".ship-tab[data-tab-base]").forEach((btn) => {
+          const k = btn.dataset.shipTab;
+          const base = btn.dataset.tabBase;
+          btn.textContent = r[k] ? `${base} (${r[k]})` : base;
+        });
+
+        document.querySelectorAll(".rf-pill[data-rf-base]").forEach((btn) => {
+          const k = btn.dataset.rf;
+          const base = btn.dataset.rfBase;
+          btn.textContent = r[k] ? `${r[k]} (${base})` : base;
+        });
+      }
+
+      let activeRoleFilter = "all";
+      function applyRoleFilter() {
+        document.querySelectorAll(".chk-item[data-roles]").forEach((item) => {
+          if (activeRoleFilter === "all") {
+            item.classList.remove("filter-dim");
+            return;
+          }
+          const list = item.dataset.roles.split(",");
+          const match = list.includes(activeRoleFilter) || list.includes("all");
+          item.classList.toggle("filter-dim", !match);
+        });
+      }
+
+      document.querySelectorAll(".rf-pill").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activeRoleFilter = btn.dataset.rf;
+          document.querySelectorAll(".rf-pill").forEach((b) => b.classList.toggle("active", b === btn));
+          applyRoleFilter();
+        });
+      });
+
+      function applyStateToDOM(chkObj, rolesObj, startStr) {
+        checkboxes.forEach((c) => { c.checked = Boolean(chkObj[c.dataset.chk]); });
+        roleInputs.forEach((inp) => { inp.value = rolesObj[inp.dataset.roleId] || ""; });
+        wipeStartInput.value = startStr || getDefaultWipeStart();
+        updateProgress();
+        updateWipeTimer();
+        renderRoleNames();
+      }
+
+      function saveLocalAll() {
+        const chk = {};
+        checkboxes.forEach((c) => { if (c.checked) chk[c.dataset.chk] = true; });
+        const roles = {};
+        roleInputs.forEach((inp) => { if (inp.value.trim()) roles[inp.dataset.roleId] = inp.value.trim(); });
+        localStorage.setItem(STORAGE_CHK, JSON.stringify(chk));
+        localStorage.setItem(STORAGE_ROLES, JSON.stringify(roles));
+        if (wipeStartInput.value) localStorage.setItem(STORAGE_START, wipeStartInput.value);
+      }
+
+      // Restore initial local state
+      const savedChk = loadJSON(STORAGE_CHK);
+      const savedRoles = loadJSON(STORAGE_ROLES);
+      const savedStart = localStorage.getItem(STORAGE_START) || getDefaultWipeStart();
+      applyStateToDOM(savedChk, savedRoles, savedStart);
+
+      checkboxes.forEach((c) => {
+        c.addEventListener("change", () => { saveLocalAll(); updateProgress(); });
+      });
+      roleInputs.forEach((inp) => {
+        inp.addEventListener("input", () => {
+          const rid = inp.dataset.roleId;
+          const val = inp.value;
+          roleInputs.forEach((other) => {
+            if (other !== inp && other.dataset.roleId === rid) other.value = val;
+          });
+          saveLocalAll();
+          renderRoleNames();
+        });
+      });
+      wipeStartInput.addEventListener("change", () => { saveLocalAll(); updateWipeTimer(); });
+      setInterval(updateWipeTimer, 60000);
+
+      // Jump to first unchecked step
+      nextStepBtn.addEventListener("click", () => {
+        const target = checkboxes.find((c) => !c.checked) || checkboxes[checkboxes.length - 1];
+        const card = target?.closest(".chk-item");
+        if (!card) return;
+        card.scrollIntoView({ behavior: "smooth", block: "center" });
+        card.classList.add("flash-focus");
+        setTimeout(() => card.classList.remove("flash-focus"), 1500);
+      });
+
+      // Shareable Clan State Link (#state=...)
+      function encodeShareHash() {
+        const checkedIds = checkboxes.filter((c) => c.checked).map((c) => c.dataset.chk);
+        const roles = {};
+        roleInputs.forEach((inp) => { if (inp.value.trim()) roles[inp.dataset.roleId] = inp.value.trim(); });
+        const payload = { w: wipeStartInput.value || "", c: checkedIds, r: roles };
+        const json = JSON.stringify(payload);
+        const bytes = new TextEncoder().encode(json);
+        let bin = "";
+        bytes.forEach((b) => { bin += String.fromCharCode(b); });
+        return "#state=" + btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+      }
+
+      function decodeShareHash(hashStr) {
+        if (!hashStr || !hashStr.startsWith("#state=")) return null;
+        try {
+          const b64 = hashStr.slice(7).replace(/-/g, "+").replace(/_/g, "/");
+          const bin = atob(b64);
+          const bytes = Uint8Array.from(bin, (ch) => ch.charCodeAt(0));
+          const parsed = JSON.parse(new TextDecoder().decode(bytes));
+          if (!parsed || typeof parsed !== "object") return null;
+          return parsed;
+        } catch {
+          return null;
+        }
+      }
+
+      async function copyShareLink(btnEl) {
+        const hash = encodeShareHash();
+        const url = window.location.href.split("#")[0] + hash;
+        const orig = btnEl.textContent;
+        try {
+          await navigator.clipboard.writeText(url);
+          btnEl.textContent = "Link kopiert ✓";
+        } catch {
+          window.location.hash = hash;
+          btnEl.textContent = "In URL gespeichert ✓";
+        }
+        setTimeout(() => { btnEl.textContent = orig; }, 1800);
+      }
+
+      ["btn-share-top", "btn-share-hero", "btn-share-mob"].forEach((id) => {
+        const b = document.getElementById(id);
+        if (b) b.addEventListener("click", () => copyShareLink(b));
+      });
+
+      // Check incoming #state=... hash (NEVER silently overwrite localStorage!)
+      const incoming = decodeShareHash(window.location.hash);
+      if (incoming) {
+        const banner = document.getElementById("import-banner");
+        const count = Array.isArray(incoming.c) ? incoming.c.length : 0;
+        const roleCount = incoming.r ? Object.keys(incoming.r).length : 0;
+        document.getElementById("import-banner-text").innerHTML =
+          `<strong>Geteilter Clan-Stand im Link erkannt</strong> (${count} / ${checkboxes.length} Schritte` +
+          `${roleCount ? `, ${roleCount} Rollen` : ""}${incoming.w ? `, Wipe-Start gesetzt` : ""}). Deinen lokalen Stand damit ersetzen?`;
+        banner.classList.remove("hidden");
+
+        document.getElementById("btn-import-accept").addEventListener("click", () => {
+          const chkMap = {};
+          (incoming.c || []).forEach((id) => { chkMap[id] = true; });
+          applyStateToDOM(chkMap, incoming.r || {}, incoming.w || wipeStartInput.value);
+          saveLocalAll();
+          history.replaceState(null, "", window.location.href.split("#")[0]);
+          banner.classList.add("hidden");
+        });
+        document.getElementById("btn-import-ignore").addEventListener("click", () => {
+          history.replaceState(null, "", window.location.href.split("#")[0]);
+          banner.classList.add("hidden");
+        });
+      }
+
+      // Reset checklist with 2-click confirmation
+      function wireReset(btn) {
+        if (!btn) return;
+        let armed = false, timer = null;
+        btn.addEventListener("click", () => {
+          if (!armed) {
+            armed = true;
+            btn.textContent = "Nochmal klicken";
+            timer = setTimeout(() => { armed = false; btn.textContent = "Reset"; }, 3000);
+            return;
+          }
+          clearTimeout(timer);
+          armed = false;
+          btn.textContent = "Reset";
+          localStorage.removeItem(STORAGE_CHK);
+          checkboxes.forEach((c) => { c.checked = false; });
+          updateProgress();
+        });
+      }
+      wireReset(document.getElementById("btn-reset-top"));
+      wireReset(document.getElementById("btn-reset-mob"));
+
+      // Mobile drawer toggle
+      menuBtn.addEventListener("click", () => {
+        const open = mobileDrawer.classList.toggle("open");
+        menuBtn.setAttribute("aria-expanded", String(open));
+        mobileDrawer.setAttribute("aria-hidden", String(!open));
+        menuBtn.textContent = open ? "✕" : "☰";
+      });
+      mobileDrawer.querySelectorAll("a").forEach((a) => {
+        a.addEventListener("click", () => {
+          mobileDrawer.classList.remove("open");
+          menuBtn.setAttribute("aria-expanded", "false");
+          menuBtn.textContent = "☰";
+        });
+      });
+
+      // Shipment tabs
+      document.querySelectorAll(".ship-tab").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const id = btn.dataset.shipTab;
+          document.querySelectorAll(".ship-tab").forEach((b) => b.classList.toggle("active", b === btn));
+          document.querySelectorAll(".ship-pane").forEach((p) => p.classList.toggle("active", p.dataset.shipPane === id));
+        });
+      });
+
+      // Live Laundering Calculator (client formula with stepping volume bonus)
+      const cCash = document.getElementById("c-cash");
+      const cDesk = document.getElementById("c-desk");
+      const cCnt = document.getElementById("c-cnt");
+      const cD1 = document.getElementById("c-d1");
+      const cD2 = document.getElementById("c-d2");
+      const cD3 = document.getElementById("c-d3");
+      const cVip = document.getElementById("c-vip");
+      const cCut = document.getElementById("c-cut");
+      const cDesks = document.getElementById("c-desks");
+
+      function volBonus(cash) {
+        if (cash >= 50000000) return 200;
+        if (cash >= 25000000) return 150;
+        if (cash >= 10000000) return 100;
+        if (cash >= 5000000) return 70;
+        if (cash >= 2500000) return 50;
+        if (cash >= 1000000) return 35;
+        if (cash >= 500000) return 25;
+        if (cash >= 250000) return 15;
+        return 0;
+      }
+      function fmtMoney(n) { return `${Math.round(n).toLocaleString("de-DE")} $`; }
+
+      function recalcLaunder() {
+        const cash = Math.max(10000, Number(cCash.value) || 0);
+        const deskLv = Number(cDesk.value);
+        const slots = deskLv === 1 ? 1 : deskLv === 2 ? 3 : 6;
+        const modBonus = slots * Number(cCnt.value);
+        const distBonus = (Number(cD1.value) || 0) * 15 + (Number(cD2.value) || 0) * 20 + (Number(cD3.value) || 0) * 30;
+        const vipBonus = cVip.checked ? 50 : 0;
+        const cutPen = cCut.checked ? -50 : 0;
+        const vBonus = volBonus(cash);
+
+        const totalPct = Math.max(10, 100 + modBonus + distBonus + vBonus + vipBonus + cutPen);
+        const perHour = Math.floor(450 * (totalPct / 100)) * 120;
+
+        let rem = cash, ticks = 0;
+        while (rem > 0 && ticks < 200000) {
+          const pct = Math.max(10, 100 + modBonus + distBonus + volBonus(rem) + vipBonus + cutPen);
+          rem -= Math.max(1, Math.floor(450 * (pct / 100)));
+          ticks++;
+        }
+        const totalMin = Math.round((ticks * 30) / 60);
+        const hrs = Math.floor(totalMin / 60);
+        const mins = totalMin % 60;
+        const avgPerHour = ticks > 0 ? Math.round(cash / (ticks / 120)) : perHour;
+        const desks = Math.max(1, Math.min(8, Number(cDesks.value) || 1));
+
+        document.getElementById("out-mult").textContent = `${totalPct} %`;
+        document.getElementById("out-breakdown").textContent = `100 + ${modBonus} Mod + ${distBonus} Dist + ${vBonus} Vol${vipBonus ? " + 50 VIP" : ""}${cutPen ? " − 50 Kabel" : ""}`;
+        document.getElementById("out-rate").textContent = `${fmtMoney(perHour)}/h`;
+        document.getElementById("out-time").textContent = `Eff. Dauer: ${hrs}h ${String(mins).padStart(2, "0")}m (Ø ${fmtMoney(avgPerHour)}/h)`;
+        document.getElementById("out-clan").textContent = `${fmtMoney(perHour * desks)}/h`;
+        document.getElementById("out-clan-sub").textContent = `${desks}× parallele Desks (Start-Rate)`;
+      }
+
+      [cCash, cDesk, cCnt, cD1, cD2, cD3, cVip, cCut, cDesks].forEach((el) => {
+        el.addEventListener("input", recalcLaunder);
+        el.addEventListener("change", recalcLaunder);
+      });
+      recalcLaunder();
+
+      // Compact Conflict Timetable with TZ Switcher
+      const BIZ_UTC = [
+        { open: [21, 0], close: [23, 30], start: [0, 30] },
+        { open: [1, 0],  close: [3, 30],  start: [4, 30] },
+        { open: [5, 0],  close: [7, 30],  start: [8, 30] },
+        { open: [9, 0],  close: [11, 30], start: [12, 30] },
+        { open: [13, 0], close: [15, 30], start: [16, 30] },
+        { open: [17, 0], close: [19, 30], start: [20, 30] },
+      ];
+
+      function shiftHM(h, m, off) {
+        return `${String((h + off + 24) % 24).padStart(2, "0")}:${String(m).padStart(2, "0")}`;
+      }
+
+      function renderSchedule(off) {
+        const lbl = off === 1 ? "MEZ" : off === 2 ? "MESZ" : "UTC";
+        document.getElementById("biz-slots").innerHTML = BIZ_UTC.map((s) => `
+          <div class="cslot">
+            <strong>${shiftHM(s.start[0], s.start[1], off)} ${lbl}</strong>
+            <span>Claim ${shiftHM(s.open[0], s.open[1], off)}–${shiftHM(s.close[0], s.close[1], off)}</span>
+          </div>
+        `).join("");
+
+        document.getElementById("dist-tbody").innerHTML = `
+          <tr class="hl-gold">
+            <td><strong class="c-gold">Distrikte (1×/Tag)</strong></td>
+            <td class="mono">${shiftHM(7, 0, off)}</td>
+            <td class="mono">${shiftHM(16, 0, off)}</td>
+            <td class="mono c-green">${shiftHM(18, 0, off)}–${shiftHM(19, 30, off)} ${lbl}</td>
+            <td><strong>12v12</strong> (4 Slots)</td>
+          </tr>
+        `;
+      }
+
+      document.querySelectorAll(".tz-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".tz-btn").forEach((b) => b.classList.toggle("active", b === btn));
+          renderSchedule(Number(btn.dataset.tz));
+        });
+      });
+      renderSchedule(1);
+    })();
+  </script>
+</body>
+</html>
